@@ -63,6 +63,20 @@
     :not(#\20):not(#\20):not(#\20).r-fnpih1 [data-replo-repeated-index],:not(#\20):not(#\20):not(#\20).r-fnpih1 [data-replo-repeated-index] * {
       animation: none;
     }
+    html:not(.w3_start) #replo-fullpage-element .alchemy__element > div > div:nth-child(1) > div:nth-child(n+5) * {
+        background: unset !important;
+    }
+    html:not(.w3_start) body.template-page #replo-fullpage-element div[data-replo-product-container] div[aria-label="Carousel"] button[data-direction="previous"] + div [data-replo-component-root="carousel"] > [data-replo-part="slide-track"] > div[data-slide-index]:nth-child(n+2) {
+        display: none !important;
+        opacity: 0 !important;
+    }
+    html:not(.w3_start) body.template-page #replo-fullpage-element div[data-replo-product-container] div[aria-label="Carousel"] div [data-replo-component-root="carousel"]:nth-child(n+5),html:not(.w3_start) body.template-page #replo-fullpage-element div[data-replo-product-container] div[aria-label="Carousel"] div [data-replo-component-root="carousel"]:nth-child(n+5) img {
+        display: none !important;
+        opacity: 0 !important;
+    }
+    html:not(.w3_start) body.template-page #main div#replo-fullpage-element > div [data-replo-product-container] product-form + div [aria-label="Carousel"] > div:nth-child(1) {
+        min-height: 390px !important;
+    }
 }
 @media(max-width:640px){
   :not(#\20):not(#\20):not(#\20).r-r5n1cr {
@@ -128,5 +142,14 @@ html:not(.jsload) .home-carousel .home-carousel__item-wrapper .home-carousel__vi
 }
 html:not(.w3_start) .footer-top {
     background-image: none !important;
+}
+html:not(.jsload2) body#hoolest-39-s-purpose-innovation-for-calm-amp-well-being-our-impact #main #replo-fullpage-element > div > div > div > div:nth-child(1) > div:nth-child(1) {
+  position: relative;
+  background-image: url('https://cdn.shopify.com/s/files/1/0684/6716/3449/files/hoolest-bg-img.webp');
+  background-size: cover;
+  background-position: center;
+}
+.template-index #dynamic-react-root + iframe,#alchemy-modal-body-child + iframe {
+    height: 0;
 }
 </style>

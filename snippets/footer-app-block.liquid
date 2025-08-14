@@ -1,0 +1,381 @@
+<script type="lazyJs">
+  console.log("[Alia app extension] v1.0.3");
+
+  const BACKEND_URL = "https://backend.alia-cloudflare.com"; // replaced in CI by inject-backend-url.js
+
+  window.ALIA_SHOPIFY_EXTENSION_INFO = {
+    customerID: aliaGetCustomerId(),
+    country: "IN",
+    market: "international",
+    language: "en"
+  }
+
+  if (document.readyState !== "loading") {
+    initAlia();
+  } else {
+    document.addEventListener("DOMContentLoaded", () => initAlia(), { once: true });
+  }
+
+  async function initAlia() {
+    if (window.Shopify.designMode) {
+      console.log("[Alia app extension] Not showing in Shopify theme editor");
+      return;
+    }
+    const url = BACKEND_URL + "/public/launcher.js?shop=hoolest-inc.myshopify.com";
+    const script = await fetch(url);
+    if (!script.ok || script.status === 204) return false;
+    loadScript(url); // script content should be cached
+
+    async function loadScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.async = true;
+        script.onload = () => resolve(script);
+        script.onerror = () => reject(new Error("Failed to load Alia script"));
+        document.head.appendChild(script);
+      });
+    }
+  }
+
+  function aliaGetCustomerId() {
+    // patch for a weird bug where Shopify was assigning the same customer
+    // id to people on different devices/networks
+    const aliaDisabledCustomerIdMerchants = ["drinkbrez.myshopify.com", "b36a24-2.myshopify.com"];
+    if (aliaDisabledCustomerIdMerchants.includes("hoolest-inc.myshopify.com")) {
+      console.log(`Alia customer id disabled for this merchant`, "")
+      return "";
+    }
+    return "";
+  }
+</script>
+
+
+<!-- BEGIN app snippet: rev-init -->
+<script type="lazyJs" id="rev-app-embed-init">
+  window.Tydal = window.Tydal || {};
+  window.Tydal.embedded_version_enabled = true;
+  window.Tydal.common = window.Tydal.common || {};
+  window.Tydal.common.shop = {
+    permanent_domain: 'hoolest-inc.myshopify.com',
+    currency: "USD",
+    money_format: "Rs. {{amount}}",
+    id: 68467163449
+  };
+  
+
+  window.Tydal.common.template = '{{ template.name }}';
+  window.Tydal.common.cart = {};
+  window.Tydal.global_config = {"asset_urls":{"loy":{},"rev":{"init_js":"https:\/\/reviews.rivo.io\/assets\/storefront\/ba_rev_init-1c423b5c8195bd58dd21b3b6829cdf9fcd998c7d862cdf2aa0feeae609135497.js","display_js":"https:\/\/reviews.rivo.io\/assets\/storefront\/ba_rev_display-ce7d26453bafa64afaa7a7ff51a351a5936fffab696d205049bf1a8f805918e4.js","modal_js":"https:\/\/reviews.rivo.io\/assets\/storefront\/ba_rev_modal-60bc649662af4ac540140b74ca51d4ed57f615fc06392aa9aff1970791f3e450.js","widget_css":"https:\/\/reviews.rivo.io\/assets\/frontend\/ba_rev_widget.css","modal_css":"https:\/\/reviews.rivo.io\/assets\/frontend\/ba_rev_modal.css"},"pu":{},"widgets":{},"forms":{},"global":{"helper_js":"https:\/\/reviews.rivo.io\/assets\/storefront\/ba_ty_tracking-2e53b53d821f62396b724dd3dc4d8c8e1756be16453c87ea459dad62a5a22558.js"}},"proxy_paths":{"rev":"\/apps\/ba-rev","app_metrics":"\/apps\/ba-rev\/app_metrics"},"aat":["rev"],"pv":false,"sts":false,"bam":true,"batc":true,"base_money_format":"${{amount}}","online_store_version":2,"shop":{"id":68467163449,"name":"Hoolest Inc.","domain":"hoolest.com"}};
+  window.Tydal.global_config.asset_urls = {
+    ...window.Tydal.global_config.asset_urls,
+    rev: {
+      init_js: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_rev_init.js',
+      display_js: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_rev_display.js',
+      modal_js: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_rev_modal.js',
+      widget_css: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_rev_widget.css',
+      modal_css: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_rev_modal.css'
+    },
+    global: {
+      helper_js: 'https://cdn.shopify.com/extensions/55fefd76-35ff-4656-98b5-29ebc814b57d/tydal-reviews-21/assets/ba_ty_tracking.js'
+    }
+  };
+
+  
+  window.Tydal.rev_config = {"api_endpoint":"\/apps\/ba-rev\/rev\/ratings","widget_enabled":false,"review_discount_email_enabled":false,"translations":{"back":"Back","done":"Done","next":"Next","skip":"Skip","email":"Email Address *","review":"Review","reviews":"Reviews","continue":"Continue","about_you":"Complete your review","last_name":"Last name","thank_you":"Thanks for your review!","first_name":"First name *","reviewed_on":"Reviewed on","show_it_off":"Upload a photo","choose_photo":"Click to add photo","choose_video":"Click to add video","modal_header":"How would you rate this product?","review_title":"Add a title for your review","shop_replied":"{{shop_name}} replied:","tell_us_more":"Share your experience","use_discount":"Here's your discount code for {{discount_amount}} off your next order","invalid_email":"Please enter a valid email address","star1_caption":"Hate it","star2_caption":"","star3_caption":"It's ok","star4_caption":"","star5_caption":"Love it!","vote_question":"Was this review helpful?","no_reviews_yet":"No reviews yet","privacy_policy":"Privacy Policy","required_field":"Required","write_a_review":"Write a review","first_person_to":"Be the first person to","get_percent_off":"Get {{discount_amount}} off your next order!","terms_of_service":"Terms of Service","show_more_reviews":"See more reviews","verified_customer":"Verified Customer","verified_review_on":"Verified review of {{product_title}}","is_recommended_text":"I recommended this product","not_recommended_text":"I do not recommend this product","review_was_submitted":"Your review was submitted.","share_your_experience":"How was your overall experience?","discount_sent_by_email":"We also sent it by email.","error_submitting_review":"Error submitting review, please try again later.","email_already_registered":"Email already left a review","by_submitting_i_acknowledge":"By completing, I acknowledge the","review_will_publicly_posted":"and that my review will be posted publicly online","we_love_to_see_it_in_action":"We'd love to showcase it on our website!","review_summary_based_on_reviews":"Based on {{reviews_count}} reviews"},"widget_css":{"theme_link_color":"#999999","theme_star_color":"#f1c645","theme_title_color":"#000000","theme_footer_color":"#999999","theme_subtext_color":"#888888","theme_button_bg_color":"#ffffff","theme_star_text_color":"#000000","theme_input_text_color":"#000000","theme_button_text_color":"#000000","theme_launcher_bg_color":"#ffffff","theme_button_hover_color":"#000000","theme_global_icons_color":"#000000","theme_input_border_color":"#c1c1c1","theme_reviews_body_color":"#000000","theme_button_border_color":"#000000","theme_launcher_text_color":"#000000","theme_reviews_title_color":"#000000","theme_global_primary_color":"#000000","theme_launcher_border_color":"#000000","theme_global_button_bg_color":"#000000","theme_global_secondary_color":"#2E8B57","theme_first_review_text_color":null,"theme_launcher_hover_bg_color":"#000000","theme_global_button_text_color":"#FFFFFF","theme_global_button_corner_type":"regular","theme_launcher_hover_text_color":"#ffffff"},"custom_css":null,"widget_settings":{"display_per_page":10,"display_date_type":"MM\/DD\/YYYY","display_list_type":"grid","display_summary_type":"small","display_video_enabled":false,"display_star_fill_type":"full","display_voting_enabled":false,"display_panel_custom_css":null,"display_rating_text_type":"words","display_panel_custom_class":null,"display_storefront_enabled":false,"display_review_date_enabled":true,"display_star_rating_enabled":true,"display_panel_custom_selector":"","display_verified_badge_enabled":false,"display_recommendations_enabled":false,"display_product_stars_custom_selector":"","display_write_a_review_storefront_enabled":true},"removed_tydal_branding":false,"discount_info":{"discount_type":"percentage","discount_amount":15}};
+</script>
+<!-- END app snippet -->
+
+<!-- BEGIN app snippet: pop-init --><script type="lazyJs" id="pop-app-embed-init">
+  window.Pop = window.Pop || {};
+  window.Pop.embedded_version_enabled = true;
+  window.Pop.common = window.Pop.common || {};
+  window.Pop.common.shop = {
+    permanent_domain: 'hoolest-inc.myshopify.com',
+    currency: "USD",
+    money_format: "Rs. {{amount}}",
+    id: 68467163449
+  };
+  
+
+  window.Pop.common.template = '{{ template.name }}';
+  window.Pop.common.cart = {};
+  window.Pop.global_config = {"asset_urls":{"loy":{},"rev":{},"pu":{"init_js":null},"widgets":{"init_js":"https:\/\/cdn.shopify.com\/s\/files\/1\/0194\/1736\/6592\/t\/1\/assets\/ba_widget_init.js?v=1743185715","modal_js":"https:\/\/cdn.shopify.com\/s\/files\/1\/0194\/1736\/6592\/t\/1\/assets\/ba_widget_modal.js?v=1728041538","modal_css":"https:\/\/cdn.shopify.com\/s\/files\/1\/0194\/1736\/6592\/t\/1\/assets\/ba_widget_modal.css?v=1654723622"},"forms":{},"global":{"helper_js":"https:\/\/cdn.shopify.com\/s\/files\/1\/0194\/1736\/6592\/t\/1\/assets\/ba_pop_tracking.js?v=1704919189"}},"proxy_paths":{"pop":"\/apps\/ba-pop","app_metrics":"\/apps\/ba-pop\/app_metrics","push_subscription":"\/apps\/ba-pop\/push"},"aat":["loy","rev","pop"],"pv":false,"sts":false,"bam":true,"batc":true,"base_money_format":"${{amount}}","online_store_version":2,"loy_js_api_enabled":false,"shop":{"id":68467163449,"name":"Hoolest Inc.","domain":"hoolest.com"}};
+
+  window.Pop.widgets_config = {"id":70748,"active":false,"frequency_limit_amount":1,"frequency_limit_time_unit":"days","background_image":{"position":"left","widget_background_preview_url":"https:\/\/activestorage-public.s3.us-west-2.amazonaws.com\/e25uo28qd855vuijrzzgerprp884"},"initial_state":{"body":"Join our newsletter and experience the power of well-being, and seize your chance to win in our FREE Monthly Product Giveaway! 💪","title":"FREE Monthly Giveaway","cta_text":"Submit","show_email":"true","action_text":"saving...","footer_text":"By signing up you will receive communication via email. You can opt-out anytime. ","dismiss_text":"No Thanks!","email_placeholder":"Email Address","phone_placeholder":"Phone Number"},"success_state":{"body":"Keep an eye on your inbox for updates on our products, expert tips, special offers, and of course, the announcement of our giveaway winners. You might just be the lucky one!","title":"Success, Welcome to the Wellness Journey! 🎉","cta_text":"Continue shopping!","cta_action":"open_url","redirect_url":"https:\/\/hoolest.com\/collections\/devices","open_url_new_tab":"true"},"closed_state":{"action":"close_widget","font_size":"20","action_text":"GET $15 OFF","display_offset":"300","display_position":"left"},"error_state":{"submit_error":"Sorry, please try again later","invalid_email":"Please enter valid email address!","error_subscribing":"Error subscribing, try again later","already_registered":"You have already registered","invalid_phone_number":"Please enter valid phone number!"},"trigger":{"action":"on_timer","delay_in_seconds":"5"},"colors":{"link_color":"#4FC3F7","sticky_bar_bg":"#81d4fa","cta_font_color":"#fff","body_font_color":"#000","sticky_bar_text":"#fff","background_color":"#ffffff","error_text_color":"#ff2626","title_font_color":"#000","footer_font_color":"#bbb","dismiss_font_color":"#bbb","cta_background_color":"#000","sticky_coupon_bar_bg":"#286ef8","error_text_background":"#ffffff","sticky_coupon_bar_text":"#fff"},"sticky_coupon_bar":{"enabled":"false","message":"Don't forget to use your discount code"},"display_style":{"font":"Arial","size":"large","align":"center"},"dismissable":true,"has_background":true,"opt_in_channels":["email"],"rules":[],"widget_css":".powered_by_rivo{\n  display: block;\n}\n.ba_widget_main_design {\n  background: #ffffff;\n}\n.ba_widget_content{text-align: center}\n.ba_widget_parent{\n  font-family: Arial;\n}\n.ba_widget_parent.background{\n}\n.ba_widget_left_content{\n  background-image: url(\"https:\/\/d15d3imw3mjndz.cloudfront.net\/e25uo28qd855vuijrzzgerprp884\");\n}\n.ba_widget_right_content{\n}\n#ba_widget_cta_button:disabled{\n  background: #000cc;\n}\n#ba_widget_cta_button{\n  background: #000;\n  color: #fff;\n}\n#ba_widget_cta_button:after {\n  background: #000e0;\n}\n.ba_initial_state_title, .ba_success_state_title{\n  color: #000;\n}\n.ba_initial_state_body, .ba_success_state_body{\n  color: #000;\n}\n.ba_initial_state_dismiss_text{\n  color: #bbb;\n}\n.ba_initial_state_footer_text, .ba_initial_state_sms_agreement{\n  color: #bbb;\n}\n.ba_widget_error{\n  color: #ff2626;\n  background: #ffffff;\n}\n.ba_link_color{\n  color: #4FC3F7;\n}\n","custom_css":null,"logo":"https:\/\/d15d3imw3mjndz.cloudfront.net\/e31cedf2r3z9y67m7zullgyn1nqt"};
+</script>
+<!-- END app snippet -->
+
+<div id="shopify-block-AY3pVa3ZJR0E3aHF6e__10436698916776057164" class="shopify-block shopify-app-block">
+  <script type="lazyJs" id="subscription-helper">
+
+        if (!window.AppstleIncluded) {
+          window.AppstleIncluded = true;
+          window.RS = Window.RS || {};
+          RS.Config = {
+            "selectors": {
+                "payment_button_selectors": "form[action$='/cart/add'] .shopify-payment-button",
+                "subscriptionLinkSelector": "",
+                "atcButtonPlacement": "BEFORE",
+                "subscriptionLinkPlacement": "BEFORE",
+                "cartRowSelector": "",
+                "cartLineItemSelector": "",
+                "cartLineItemPerQuantityPriceSelector": "",
+                "cartLineItemTotalPriceSelector": "",
+                "cartLineItemSellingPlanNameSelector": "",
+                "cartSubTotalSelector" : "",
+                "cartLineItemPriceSelector": "",
+                "cartLineItemPlacement": "",
+                "cartHiddenAttributesSelector": "",
+                "buildABoxDiscountSelector": "",
+            },
+            "enableCartWidgetFeature": "false",
+            "useUrlWithCustomerId": "true",
+            "atcButtonSelector": "",
+            "moneyFormat": "${{amount}}",
+            "oneTimePurchaseText": "One Time Purchase",
+            "tapToSelectText": "",
+            "atcButtonTextSelector": "",
+            "disableCartWidgetOnVariants": "",
+            "shop": "hoolest-inc.myshopify.com",
+            "deliveryText": "delivery",
+            "purchaseOptionsText": "Purchase Options",
+            "manageSubscriptionButtonText": "Manage Subscription",
+            "subscriptionOptionText": "Subscribe and save",
+            "sellingPlanSelectTitle": "DELIVERY FREQUENCY",
+            "subscriptionPriceDisplayText": "",
+            "tooltipTitle": "Subscription detail",
+            "showTooltipOnClick": "false",
+            "tooltipDesctiption": "<strong>Have complete control of your subscriptions<\/strong>",
+            "tooltipDescriptionOnPrepaidPlan": "<b>Prepaid Plan Details<\/b><\/br> Total price: {{totalPrice}} ( Price for every delivery: {{pricePerDelivery}})",
+            "tooltipDescriptionOnMultipleDiscount": "<b>Discount Details<\/b><\/br> Initial discount is {{discountOne}} and then {{discountTwo}}",
+            "tooltipDescriptionCustomization": "{{{defaultTooltipDescription}}} <\/br>  {{{prepaidDetails}}} <\/br> {{{discountDetails}}}",
+            "orderStatusManageSubscriptionTitle": "Subscription",
+            "orderStatusManageSubscriptionDescription": "Continue to your account to view and manage your subscriptions. Please use the same email address that you used to buy the subscription.",
+            "orderStatusManageSubscriptionButtonText": "Manage your subscription",
+            "subscriptionOptionSelectedByDefault" : false,
+            "totalPricePerDeliveryText" : "{{prepaidPerDeliveryPrice}}\/delivery",
+            "memberOnlySellingPlansJson": {},
+            "nonMemberOnlySellingPlansJson": {},
+            "sellingPlansJson": [],
+            "widgetEnabled": true,
+            "showTooltip" : true,
+            "showCartWidgetOnBundleItems" : false,
+            "disablePassingSellingPlanAsLineProperties" : false,
+            "sortByDefaultSequence": false,
+            "showSubOptionBeforeOneTime": false,
+            "detectVariantFromURLParams": false,
+            "disableQueryParamsUpdate": false,
+            "showStaticTooltip": false,
+            "showAppstleLink": true,
+            "sellingPlanTitleText" : "{{sellingPlanName}} ({{sellingPlanPrice}}\/delivery)",
+            "oneTimePriceText" : "{{price}}",
+            "selectedPayAsYouGoSellingPlanPriceText" : "{{price}}",
+            "selectedPrepaidSellingPlanPriceText" : " {{totalPrice}}",
+            "selectedDiscountFormat" : "SAVE {{selectedDiscountPercentage}}",
+            "manageSubscriptionBtnFormat" : "<a href='apps\/subscriptions' class='appstle_manageSubBtn' ><button class='btn' style='padding: 2px 20px'>Manage Subscription<\/button><a><br><br>",
+            "manageSubscriptionUrl" : "apps\/subscriptions",
+            "appstlePlanId": 161,
+            "showCheckoutSubscriptionBtn": true,
+            "priceSelector": "",
+            "reloadPriceSelector": "",
+            "landingPagePriceSelector": "",
+            "quickViewClickSelector": "",
+            "badgeTop": "",
+            "pricePlacement": "BEFORE",
+            "disableLoadingJquery": false,
+            "widgetEnabledOnSoldVariant": "false",
+            "switchRadioButtonWidget": false,
+            "appstlePlanName": "FREE",
+            "appstlePlanFeatures": {
+	"subscriptionOrderAmount": 500.0,
+	"analytics": true,
+	"enableSubscriptionManagement": true,
+	"enableDunningManagement": true,
+	"enableCustomerPortalSettings": true,
+	"enableShippingProfiles": true,
+	"enableProductSwapAutomation": false,
+	"enableAdvancedSellingPlans": false,
+	"enableSummaryReports": true,
+	"enableCustomEmailDomain": false,
+	"enableWidgetPlacement": false,
+	"enableIntegrations": true,
+	"enableSmsAlert": false,
+	"enableCustomEmailHtml": false,
+	"enableCancellationManagement": false,
+	"enableBundling": false,
+	"enableAutomation": false,
+	"enableQuickActions": false,
+	"enableExternalApi": false,
+	"enableCartWidget": false,
+	"enableAutoSync": false,
+	"webhookAccess": false,
+	"accessWidgetDesignOptions": false,
+	"accessSubscriptionActivityLogs": true,
+	"accessBuildABox": false,
+	"accessResendEmail": false,
+	"accessKlaviyoContactSync": false,
+	"accessOneTimeProductUpsells": false,
+	"accessAdvanceSubscriptionPlanOptions": false,
+	"accessSplitContract": false,
+	"accessDiscountOnCancellationAttempt": false,
+	"accessQuickCheckout": false,
+	"accessSubscriberLoyaltyFeatures": false,
+	"accessBundling": false,
+	"accessManualSubscriptionCreation": false,
+	"accessAppstleMenu": false
+},
+            "formMappingAttributeName": "",
+            "formMappingAttributeSelector": "",
+            "quickViewModalPollingSelector": "",
+            "scriptLoadDelay": "0",
+            "formatMoneyOverride": "false",
+            "enableAddToExistingSubscriptionFeature": "false",
+            "displayAddToExistingSubscriptionButtonForNotLoggedInV2": "",
+            "showAddToSubscriptionButtonOnlyOnSubscriptionProducts": "",
+            "appstle_app_proxy_path_prefix": "apps\/subscriptions",
+            "updatePriceOnQuantityChange": "",
+            "widgetParentSelector": "",
+            "quantitySelector": "",
+            "enableAddJSInterceptor": "false",
+            "isDevEnabled": false,
+            "forceReloadWidgetSelector": "",
+            "forceReloadOnFreqChange": false,
+            "showPrepaidPlanSeparately": false,
+            "debugLogsEnabled": false,
+            "isUseStorefrontAPI": false,
+            "storeFrontAccessToken": "",
+            "reBuyEnabled": "false",
+            "loyaltyDetailsLabelText": "",
+            "loyaltyPerkDescriptionText": "",
+            "widgetType": "WIDGET_TYPE_1",
+            "showOneTimeComparePrice": false,
+            "showCombinedSellingPlanCartWidget": false,
+            "combinedCartWidgetSelector": "",
+            "removeUnsubscribeOption": false,
+            "widgetTemplateHtml": `{% raw %}{% endraw %}`,
+            
+              "allWidgetTemplateHtml": "{}",
+            
+            
+              "bundle": {},
+            
+            
+              "labels": `{\"appstle.subscription.wg.addToShipmentErrorTextV2\":\"Error\",\"appstle.subscription.wg.weeksFrequencyTextV2\":\"Weeks\",\"appstle.subscription.wg.weeklyLabelTextV2\":\"Weekly\",\"appstle.subscription.wg.addToShipmentProcessingV2\":\"Processing...\",\"appstle.subscription.wg.deliveryEveryFrequencyTextV2\":\"Delivery Every\",\"appstle.subscription.wg.subscribeAndSaveInitalV2\":\"Subscribe & save\",\"appstle.subscription.wg.daysFrequencyTextV2\":\"Days\",\"appstle.subscription.wg.monthlyLabelTextV2\":\"Monthly\",\"appstle.subscription.wg.subscribeAndSaveSuccessV2\":\"Subscribe success\",\"appstle.subscription.wg.addToShipmentSuccessTextV2\":\"Success\",\"appstle.subscription.wg.monthFrequencyTextV2\":\"Month\",\"appstle.subscription.wg.addToShipmentButtonTextV2\":\"Add to Shipment\",\"appstle.subscription.wg.yearsFrequencyTextV2\":\"Years\",\"appstle.subscription.wg.weekFrequencyTextV2\":\"Week\",\"appstle.subscription.wg.oneTimePurchaseTextV2\":\"One Time Purchase\",\"appstle.subscription.wg.loyaltyPerkDescriptionTextV2\":\"{{#isDiscountTypeFreeProduct}}<div style='display: flex;'><div style='height: 60px; width: 60px; flex-shrink: 0; margin-right: 10px;'><img style='width: 100%' src={{{featured_image}}}><\/img><\/div><div>After {{{billingCycleBlock}}} orders,<span style='color: #ffc000;font-weight: 700;';> get a FREE {{freeProductName}} <\/span><\/div><div>{{\/isDiscountTypeFreeProduct}}{{#isDiscountTypePercentage}}After <span class='appstle-loyalty-billing-cycle'><span class='appstle-loyalty-billing-cycle-count'>{{{billingCycleBlock}}}<\/span> order<\/span>, <span class='appstle-loyalty-discount'>get <span style='color: #ffc000;font-weight: 700;';>{{{discount}}}% OFF your entire order<\/span><\/span>.{{\/isDiscountTypePercentage}}{{#isDiscountTypeShipping}}After <span class='appstle-loyalty-billing-cycle'><span class='appstle-loyalty-billing-cycle-count'>{{{billingCycleBlock}}}<\/span> order<\/span>, <span class='appstle-loyalty-discount'>get <span style='color: #ffc000;font-weight: 700;';>shipping at {{{formatDiscountedPrice}}}<\/span><\/span>.{{\/isDiscountTypeShipping}}{{#isDiscountTypeFixed}}After <span class='appstle-loyalty-billing-cycle'><span class='appstle-loyalty-billing-cycle-count'>{{{billingCycleBlock}}}<\/span> order<\/span>, <span class='appstle-loyalty-discount'>get <span style='color: #ffc000;font-weight: 700;';>{{{formatDiscountedPrice}}} OFF your entire order<\/span><\/span>.{{\/isDiscountTypeFixed}}\",\"appstle.subscription.wg.unsubscribeFrequencyTextV2\":\"unsubscribe\",\"appstle.subscription.wg.oneTimeFrequencyTextV2\":\"One Time\",\"appstle.subscription.wg.dayFrequencyTextV2\":\"day\",\"appstle.subscription.wg.allowFulfilmentCountViaPropertiesV2\":\"false\",\"appstle.subscription.wg.monthsFrequencyTextV2\":\"Months\",\"appstle.subscription.wg.offFrequencyTextV2\":\"Off\",\"appstle.subscription.wg.yearFrequencyTextV2\":\"Year\",\"appstle.subscription.wg.prepayLabelTextV2\":\"Prepay\",\"appstle.subscription.wg.selectDeliverOptionV2\":\"select deliver option\",\"appstle.subscription.wg.yearlyLabelTextV2\":\"Yearly\"}`,
+            
+            "css": {
+                "appstle_subscription_widget": {
+                    "margin-top": "" ,
+                    "margin-bottom": "",
+                },
+
+                "appstle_subscription_wrapper": {
+                    "border-width": "",
+                    "border-color": "",
+                },
+
+                "appstle_circle": {
+                    "border-color": "",
+                },
+
+                "appstle_dot": {
+                    "background-color": "",
+                },
+
+                "appstle_select": {
+                    "padding-top": "",
+                    "padding-bottom": "",
+                    "padding-left": "",
+                    "padding-right": "",
+                    "border-width": "",
+                    "border-style": "",
+                    "border-color": "",
+                    "border-radius": "",
+                },
+
+                "tooltip_subscription_svg": {
+                    "fill": "",
+                },
+
+                "appstle_tooltip": {
+                    "color": "",
+                    "background-color": "",
+                },
+
+                "appstle_tooltip_border_top_color": {
+                    "border-top-color": "",
+                },
+
+                "appstle_subscription_final_price": {
+                    "color": "",
+                },
+                "appstle_widget_text_color": {
+                    "color": "",
+                },
+                "appstle_selected_background": {
+                    "background": "transparent",
+                },
+                "elementCSS": "[]",
+                "customCSS": "",
+                "customerPortalCss": "",
+                "externalStyleTag": "",
+                "themeCss": "",
+            }
+          };
+
+          window.AppstleSubscription = window.AppstleSubscription || JSON.parse(JSON.stringify(RS));
+
+          sessionStorage['appstleSubscriptionConfig'] = JSON.stringify(RS.Config);
+
+          var _RSConfig = _RSConfig || {};
+
+          _RSConfig.shop = 'hoolest-inc.myshopify.com';
+
+          
+
+          
+
+            
+            _RSConfig.shopMoneyFormat = 'Rs. {{amount}}';
+            _RSConfig.shopMoneyFormatWithCurrencyFormat = 'Rs. {{amount}}';
+            
+
+            
+
+        }
+
+</script>
+
+<style id="appstle-payment-button-override">
+    .shopify-payment-button {display: none;}
+</style>
+<script type="lazyJs">
+ let appstleCount = 0
+ function isAppstleJSInitiated() {
+    appstleCount++;
+    if (window?.["RSConfig"] || appstleCount > 20) {
+        let appstleStyleElement = document.querySelector('#appstle-payment-button-override');
+        if (appstleStyleElement) {
+            appstleStyleElement.remove();
+        }
+    } else {
+        setTimeout(isAppstleJSInitiated, 500)
+    }
+ }
+ isAppstleJSInitiated();
+</script>
+
+<style>
+
+</style>
+<script type="lazyJs"> 
+    function pollAppstleInit() {
+        if (window?.appstleInit) {
+        window?.appstleInit()
+        } else {
+        setTimeout(pollAppstleInit, 30);
+        }
+    }
+</script>
+
+<script type="lazyJs" src="https://subscription-admin.appstle.com/assets/js/appstle-subscription.min.js?shop=hoolest-inc.myshopify.com&v=1706160458826" defer ></script>

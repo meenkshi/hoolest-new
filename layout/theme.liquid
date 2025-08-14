@@ -1,7 +1,7 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
     <head>
-
+        {% render 'w3_header' %}
         <!-- Inteligems Code -->
         <script>
             window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
@@ -10,14 +10,8 @@
                 name: "{{ template.name }}",
                 suffix: "{{ template.suffix }}"
             };
-          </script>
-          <script type="module" blocking="render" fetchpriority="high" src="https://cdn.intelligems.io/esm/7b455de0fdc5/bundle.js" async></script>
-
-
-        {% render 'w3_header' %}
-        <!-- adobe fonts -->
-        <link rel="stylesheet" href="https://use.typekit.net/fng8hbf.css">
-
+        </script>
+        <script type="lazyJs" data-w3-type="module" blocking="render" fetchpriority="high" src="https://cdn.intelligems.io/esm/7b455de0fdc5/bundle.js"></script>        
         <!-- Microsoft Clarity Tracking Code -->
         <script type="lazyJs">
             (function(c,l,a,r,i,t,y){
@@ -137,33 +131,33 @@
             if (supportsFontFace()) {document.documentElement.classList.add('fontface')}
         </script>
         {% if template contains 'cart' or canonical_url contains '/shipping-and-returns-policy' or canonical_url contains '/news' or canonical_url contains '/login' or canonical_url contains '/warranty' %}
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400&family=Oswald:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700&display=swap" media="all">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400&family=Oswald:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700&display=swap" media="all">
         {% endif %}
 
         {% if template contains 'cart' %}
-          <script src="{{ 'jquery.min.js' | asset_url }}" ></script>
-          <script src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
-          <script src="{{ 'ajax-cart.js' | asset_url }}" defer="defer"></script>
+            <script src="{{ 'jquery.min.js' | asset_url }}" ></script>
+            <script src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
+            <script src="{{ 'ajax-cart.js' | asset_url }}" defer="defer"></script>
         {% else %}
-          <script type="lazyJs" src="{{ 'jquery.min.js' | asset_url }}" ></script>
-          <script type="lazyJs" src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
-          <script type="lazyJs" src="{{ 'ajax-cart.js' | asset_url }}" defer="defer"></script>
+            <script type="lazyJs" src="{{ 'jquery.min.js' | asset_url }}"></script>
+            <script type="lazyJs" src="{{ 'vendor.min.js' | asset_url }}"></script>
+            <script type="lazyJs" src="{{ 'ajax-cart.js' | asset_url }}"></script>
         {% endif %}
 
         <!-- CSS ================================================== -->
         {% render 'css-variables' %}
 	    {% render 'css-include' %}
 	    <!-- JS after CSSOM=================================================== -->
-      		<script src="{{ 'A-global.js' | asset_url }}" defer="defer"></script>
+        <script src="{{ 'A-global.js' | asset_url }}" defer="defer"></script>
 
       
-         {% if template contains 'cart' %}
+        {% if template contains 'cart' %}
            	<script src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
         	<script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
-         {% else %}
-            <script type="lazyJs" src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
-            <script type="lazyJs" src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
-         {% endif %} 
+        {% else %}
+            <script type="lazyJs" src="{{ 'theme.min.js' | asset_url }}"></script>
+            <script type="lazyJs" src="{{ 'custom.js' | asset_url }}"></script>
+        {% endif %} 
        
 	    {% if request.design_mode %}
 		    <script id="editor-scripts" src="{{ 'editor.js' | asset_url }}" defer="defer"></script>
@@ -183,10 +177,10 @@
             {{ content_for_header }}
         {%- else -%}
             {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
-            {{ content_for_header2 | replace: ' async="async" ', ' type="lazyJs" ' | replace: ' defer="defer" ', ' type="lazyJs" ' | replace: "DOMContentLoaded", "w3-DOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('w3-DOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('w3-DOMContentLoaded', prefetchAssets);" | replace: ' type="module" src="' , ' data-w3-type="module" type="lazyJs" src="' | replace: "type='text/javascript' async=''" , "type='lazyJs'" }}
+            {{ content_for_header2 | replace: ' async="async" ', ' type="lazyJs" ' | replace: ' defer="defer" ', ' type="lazyJs" ' | replace: "DOMContentLoaded", "w3-DOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('w3-DOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('w3-DOMContentLoaded', prefetchAssets);" | replace: ' type="module" src="' , ' data-w3-type="module" type="lazyJs" src="' | replace: "type='text/javascript' async=''" , "type='lazyJs'" | replace: 'type="lazyJs" async data-w3-type="module" type="lazyJs"' , 'data-w3-type="module" type="lazyJs"' | replace: '<script type="module">' , '<script type="lazyJs" data-w3-type="module">' | replace: "<script type='text/javascript' defer='defer'" , "<script type='lazyJs'" | replace: '<script id="hot-reload-client" src="' , '<script id="hot-reload-client" type="lazyJs" src="' }}
             <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
         {%- endif -%}
-        <script>
+        <script type="lazyJs">
             document.addEventListener("rebuy:smartcart.line-item-removed", (event) => {
                 const item = event.detail.item;
                 console.log("Item removed:", item);
@@ -266,7 +260,7 @@
                     {{ content_for_layout }}
                 {% else %}
                     {% capture content_for_layout2 %}{{ content_for_layout }}{% endcapture %}
-                    {{ content_for_layout2 | replace: '<script src="https://truemed-public' , '<script type="lazyJs" src="https://truemed-public' | replace: 'async="" src="https://replocdn.com/' , 'type="lazyJs" src="https://replocdn.com/' | replace: 'preload="auto"' , 'preload="none"' | replace: 'autoplay ' , '' }}                    
+                    {{ content_for_layout2 | replace: '<script src="https://truemed-public' , '<script type="lazyJs" src="https://truemed-public' | replace: 'async="" src="https://replocdn.com/' , 'type="lazyJs" src="https://replocdn.com/' | replace: 'preload="auto"' , 'preload="none"' | replace: 'autoplay ' , '' | replace: ' src="https://www.youtube.com/' , ' data-src="https://www.youtube.com/' | replace: ' src="https://player.vimeo.com/video/' , ' data-src="https://player.vimeo.com/video/' | replace: '<script src="https://player' , '<script type="lazyJs" src="https://player' | replace: '<source srcSet="https://assets.replocdn.com/projects' , '<source data-srcSet="https://assets.replocdn.com/projects' | replace: '<img src="https://assets.replocdn.com/projects/' , '<img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEgMSIgd2lkdGg9IjEiIGhlaWdodD0iMSI+Cgk8dGl0bGU+TmV3IFByb2plY3Q8L3RpdGxlPgoJPHN0eWxlPgoJPC9zdHlsZT4KPC9zdmc+" data-class="LazyLoad" data-src="https://assets.replocdn.com/projects/' | replace: '<source srcSet="//hoolest.com/cdn/shop/files' , '<source data-srcSet="//hoolest.com/cdn/shop/files' | replace: '<img src="//hoolest.com/cdn/shop/files' , '<img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEgMSIgd2lkdGg9IjEiIGhlaWdodD0iMSI+Cgk8dGl0bGU+TmV3IFByb2plY3Q8L3RpdGxlPgoJPHN0eWxlPgoJPC9zdHlsZT4KPC9zdmc+" data-class="LazyLoad" data-src="//hoolest.com/cdn/shop/files' }}
                 {% endif %}
             </div>
             {% section 'footer-newsletter' %}
@@ -362,7 +356,7 @@
                 });
             };
         </script>
-<!-- Redirect script (For Shopify default product pages sending to correct Replo product page) -->
+        <!-- Redirect script (For Shopify default product pages sending to correct Replo product page) -->
         <script>
             (() => {
                 const redirects = {
@@ -519,191 +513,182 @@
             .main {
                 margin: 0 !important;
             }
-        </style>
+        </style>        
+        <script type="lazyJs" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=R7wDrD"></script>
+        <script type="lazyJs">
+            // Function to add additional item to cart
+            function addAdditionalItemToCart(variantId, sellingPlanId, quantity = 1) {
+            console.log(`Adding ${quantity} gels (variant: ${variantId}, selling plan: ${sellingPlanId})`);
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/cart/add.js', true);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                xhr.onload = () => {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    const data = JSON.parse(xhr.responseText);
+                    console.log('Gel added successfully:', data);
+                    if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
+                    Rebuy.SmartCart.show();
+                    }
+                    resolve(data);
+                } else {
+                    const error = new Error(`HTTP ${xhr.status}: ${xhr.statusText}`);
+                    console.error('Error adding gel to cart:', error, xhr.responseText);
+                    reject(error);
+                }
+                };
+                xhr.onerror = () => {
+                const error = new Error('Network error');
+                console.error('Error adding gel to cart:', error);
+                reject(error);
+                };
+                xhr.send(JSON.stringify({
+                items: [{
+                    id: variantId,
+                    quantity: quantity,
+                    selling_plan: sellingPlanId
+                }]
+                }));
+            });
+            }
+
+            // Function to remove items from cart by variant ID
+            function removeItemFromCart(variantId) {
+            console.log(`Removing gels (variant: ${variantId})`);
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/cart/update.js', true);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                xhr.onload = () => {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    const data = JSON.parse(xhr.responseText);
+                    console.log('Gels removed successfully:', data);
+                    if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
+                    Rebuy.SmartCart.show();
+                    }
+                    resolve(data);
+                } else {
+                    const error = new Error(`HTTP ${xhr.status}: ${xhr.statusText}`);
+                    console.error('Error removing gels:', error, xhr.responseText);
+                    reject(error);
+                }
+                };
+                xhr.onerror = () => {
+                const error = new Error('Network error');
+                console.error('Error removing gels:', error);
+                reject(error);
+                };
+                xhr.send(JSON.stringify({
+                updates: { [variantId]: 0 }
+                }));
+            });
+            }
+
+            // Function to validate cart with retry logic
+            function validateCart(cart, retryCount = 0, maxRetries = 3) {
+            console.log('Validating cart:', cart);
+            const primeVariantId = '49755638694201';
+            const gelVariantId = '50564570513721';
+            const gelSellingPlanId = '691957694777';
+
+            // Count Prime devices and gels
+            let primeCount = 0;
+            let gelCount = 0;
+
+            if (cart && cart.items && Array.isArray(cart.items)) {
+                cart.items.forEach(item => {
+                if (item.variant_id && item.variant_id.toString() === primeVariantId) {
+                    primeCount += item.quantity || 1;
+                }
+                if (
+                    item.variant_id &&
+                    item.variant_id.toString() === gelVariantId &&
+                    item.selling_plan_allocation?.selling_plan?.id &&
+                    item.selling_plan_allocation.selling_plan.id.toString() === gelSellingPlanId
+                ) {
+                    gelCount += item.quantity || 1;
+                }
+                });
+            } else {
+                console.warn('Cart or cart.items is invalid:', cart);
+                return;
+            }
+
+            console.log(`Prime count: ${primeCount}, Gel count: ${gelCount}`);
+
+            // Cart validation logic
+            if (primeCount === 0 && gelCount > 0) {
+                console.log('No Primes, removing all gels');
+                removeItemFromCart(gelVariantId).catch(error => {
+                console.error('Failed to remove gels:', error);
+                });
+            } else if (primeCount > gelCount) {
+                const gelsToAdd = primeCount - gelCount;
+                console.log(`Adding ${gelsToAdd} gels to match Primes`);
+                addAdditionalItemToCart(gelVariantId, gelSellingPlanId, gelsToAdd)
+                .then(() => {
+                    console.log(`Successfully added ${gelsToAdd} gels`);
+                })
+                .catch(error => {
+                    console.error('Failed to add gels:', error);
+                    if (retryCount < maxRetries) {
+                    console.log(`Retrying gel addition (${retryCount + 1}/${maxRetries})`);
+                    setTimeout(() => validateCart(cart, retryCount + 1, maxRetries), 1000);
+                    } else {
+                    console.error('Max retries reached, giving up');
+                    }
+                });
+            } else if (gelCount > primeCount) {
+                console.log(`Reducing gels to ${primeCount}`);
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/cart/update.js', true);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                xhr.onload = () => {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    console.log('Gel quantity updated:', JSON.parse(xhr.responseText));
+                    if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
+                    Rebuy.SmartCart.show();
+                    }
+                } else {
+                    console.error('Error updating gel quantity:', xhr.status, xhr.statusText, xhr.responseText);
+                }
+                };
+                xhr.onerror = () => console.error('Network error updating gel quantity');
+                xhr.send(JSON.stringify({
+                updates: { [gelVariantId]: primeCount }
+                }));
+            } else {
+                console.log('Cart is balanced: Primes and gels match');
+            }
+            }
+
+            // Poll cart changes
+            document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up cart polling');
+            let lastCartHash = '';
+            const pollInterval = setInterval(() => {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', '/cart.js', true);
+                xhr.onload = () => {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    const cart = JSON.parse(xhr.responseText);
+                    const cartHash = JSON.stringify(cart.items);
+                    if (cartHash !== lastCartHash) {
+                    console.log('Cart changed via polling');
+                    validateCart(cart);
+                    lastCartHash = cartHash;
+                    }
+                } else {
+                    console.error('Error polling cart:', xhr.status, xhr.statusText);
+                }
+                };
+                xhr.onerror = () => console.error('Error polling cart: Network error');
+                xhr.send();
+            }, 1000); // Increased to 1000ms to reduce server load
+            });
+        </script>
         {% render 'footer-app-block' %}
         {% render 'custom-js' %}
         {% render 'w3_footer' %}
-    
-    <script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=R7wDrD"></script>
-
-
-
-
-<script>
-// Function to add additional item to cart
-function addAdditionalItemToCart(variantId, sellingPlanId, quantity = 1) {
-  console.log(`Adding ${quantity} gels (variant: ${variantId}, selling plan: ${sellingPlanId})`);
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/cart/add.js', true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const data = JSON.parse(xhr.responseText);
-        console.log('Gel added successfully:', data);
-        if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
-          Rebuy.SmartCart.show();
-        }
-        resolve(data);
-      } else {
-        const error = new Error(`HTTP ${xhr.status}: ${xhr.statusText}`);
-        console.error('Error adding gel to cart:', error, xhr.responseText);
-        reject(error);
-      }
-    };
-    xhr.onerror = () => {
-      const error = new Error('Network error');
-      console.error('Error adding gel to cart:', error);
-      reject(error);
-    };
-    xhr.send(JSON.stringify({
-      items: [{
-        id: variantId,
-        quantity: quantity,
-        selling_plan: sellingPlanId
-      }]
-    }));
-  });
-}
-
-// Function to remove items from cart by variant ID
-function removeItemFromCart(variantId) {
-  console.log(`Removing gels (variant: ${variantId})`);
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/cart/update.js', true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const data = JSON.parse(xhr.responseText);
-        console.log('Gels removed successfully:', data);
-        if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
-          Rebuy.SmartCart.show();
-        }
-        resolve(data);
-      } else {
-        const error = new Error(`HTTP ${xhr.status}: ${xhr.statusText}`);
-        console.error('Error removing gels:', error, xhr.responseText);
-        reject(error);
-      }
-    };
-    xhr.onerror = () => {
-      const error = new Error('Network error');
-      console.error('Error removing gels:', error);
-      reject(error);
-    };
-    xhr.send(JSON.stringify({
-      updates: { [variantId]: 0 }
-    }));
-  });
-}
-
-// Function to validate cart with retry logic
-function validateCart(cart, retryCount = 0, maxRetries = 3) {
-  console.log('Validating cart:', cart);
-  const primeVariantId = '49755638694201';
-  const gelVariantId = '50564570513721';
-  const gelSellingPlanId = '691957694777';
-
-  // Count Prime devices and gels
-  let primeCount = 0;
-  let gelCount = 0;
-
-  if (cart && cart.items && Array.isArray(cart.items)) {
-    cart.items.forEach(item => {
-      if (item.variant_id && item.variant_id.toString() === primeVariantId) {
-        primeCount += item.quantity || 1;
-      }
-      if (
-        item.variant_id &&
-        item.variant_id.toString() === gelVariantId &&
-        item.selling_plan_allocation?.selling_plan?.id &&
-        item.selling_plan_allocation.selling_plan.id.toString() === gelSellingPlanId
-      ) {
-        gelCount += item.quantity || 1;
-      }
-    });
-  } else {
-    console.warn('Cart or cart.items is invalid:', cart);
-    return;
-  }
-
-  console.log(`Prime count: ${primeCount}, Gel count: ${gelCount}`);
-
-  // Cart validation logic
-  if (primeCount === 0 && gelCount > 0) {
-    console.log('No Primes, removing all gels');
-    removeItemFromCart(gelVariantId).catch(error => {
-      console.error('Failed to remove gels:', error);
-    });
-  } else if (primeCount > gelCount) {
-    const gelsToAdd = primeCount - gelCount;
-    console.log(`Adding ${gelsToAdd} gels to match Primes`);
-    addAdditionalItemToCart(gelVariantId, gelSellingPlanId, gelsToAdd)
-      .then(() => {
-        console.log(`Successfully added ${gelsToAdd} gels`);
-      })
-      .catch(error => {
-        console.error('Failed to add gels:', error);
-        if (retryCount < maxRetries) {
-          console.log(`Retrying gel addition (${retryCount + 1}/${maxRetries})`);
-          setTimeout(() => validateCart(cart, retryCount + 1, maxRetries), 1000);
-        } else {
-          console.error('Max retries reached, giving up');
-        }
-      });
-  } else if (gelCount > primeCount) {
-    console.log(`Reducing gels to ${primeCount}`);
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/cart/update.js', true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        console.log('Gel quantity updated:', JSON.parse(xhr.responseText));
-        if (typeof Rebuy !== 'undefined' && Rebuy.SmartCart && typeof Rebuy.SmartCart.show === 'function') {
-          Rebuy.SmartCart.show();
-        }
-      } else {
-        console.error('Error updating gel quantity:', xhr.status, xhr.statusText, xhr.responseText);
-      }
-    };
-    xhr.onerror = () => console.error('Network error updating gel quantity');
-    xhr.send(JSON.stringify({
-      updates: { [gelVariantId]: primeCount }
-    }));
-  } else {
-    console.log('Cart is balanced: Primes and gels match');
-  }
-}
-
-// Poll cart changes
-document.addEventListener('DOMContentLoaded', function() {
-  console.log('DOM loaded, setting up cart polling');
-  let lastCartHash = '';
-  const pollInterval = setInterval(() => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', '/cart.js', true);
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const cart = JSON.parse(xhr.responseText);
-        const cartHash = JSON.stringify(cart.items);
-        if (cartHash !== lastCartHash) {
-          console.log('Cart changed via polling');
-          validateCart(cart);
-          lastCartHash = cartHash;
-        }
-      } else {
-        console.error('Error polling cart:', xhr.status, xhr.statusText);
-      }
-    };
-    xhr.onerror = () => console.error('Error polling cart: Network error');
-    xhr.send();
-  }, 1000); // Increased to 1000ms to reduce server load
-});
-</script>
-
-
-
-
     </body>
 </html>
