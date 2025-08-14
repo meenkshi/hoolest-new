@@ -1,0 +1,13 @@
+<script type="lazyJs">
+    setTimeout(function () {        
+        const autoplayVideos = document.querySelectorAll('video[preload="none"]');        
+        autoplayVideos.forEach((video) => {
+            video.load();
+            video.setAttribute("autoplay", "true");
+            if (video.getAttribute("preload") === "none") {
+                video.removeAttribute("preload");
+            }
+            video.play();
+        });            
+    },1000);  
+</script>

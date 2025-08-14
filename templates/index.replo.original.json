@@ -1,0 +1,578 @@
+{
+  "sections": {
+    "section-slideshow": {
+      "type": "section-slideshow",
+      "blocks": {
+        "04c14633-2939-41c9-9024-b0fce5d52f8a": {
+          "type": "video",
+          "settings": {
+            "video_link": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/fbafae1fd8274e90a8be30643f7ff059.mp4",
+            "poster_image": "shopify:\/\/shop_images\/videoframe_0_1.png",
+            "yt_link": "",
+            "alignment": "left",
+            "text_color": "default",
+            "title": "Substance-Free Rapid Relaxation",
+            "text": "<p>Clinically validated advanced mental recovery technology to improve sleep quality and stress recovery in minutes.<\/p><p>Backed by our 60-day 100% money back guarantee<\/p>",
+            "link_title": "TRY RISK FREE",
+            "link": "shopify:\/\/products\/verelief-prime"
+          }
+        },
+        "section-slideshow-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Beach0.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Beach0.jpg",
+            "image_alignment": "center",
+            "alignment": "left",
+            "text_color": "dark",
+            "title": "A Deeper Sense of Calm",
+            "text": "<p><em>Experience a deeper sense of calm in minutes by directly activating your auricular vagus nerve. <\/em><\/p>",
+            "link_title": "View Testimonials",
+            "link": "shopify:\/\/pages\/testimonials",
+            "link_title2": "",
+            "link2": "",
+            "btn_color": "#fdb925",
+            "btn_bg": "#fdb925"
+          }
+        },
+        "section-slideshow-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Email_Headers.jpg",
+            "image_alignment": "center",
+            "alignment": "left",
+            "text_color": "white",
+            "title": "Safe and Effective",
+            "text": "<p><em>Developed by biomedical engineers and clinically validated across multiple IRB-approved placebo-controlled studies.<\/em><\/p>",
+            "link_title": "View Research",
+            "link": "",
+            "link_title2": "View Research",
+            "link2": "shopify:\/\/pages\/research",
+            "btn_color": "#000000",
+            "btn_bg": "#fad018"
+          }
+        },
+        "78ec5e5e-6845-4858-84aa-eba7746b33be": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ondev_Apps_2.png",
+            "image_alignment": "center",
+            "alignment": "left",
+            "text_color": "default",
+            "title": "Relaxation like you've Never Felt",
+            "text": "<p>Proprietary soothing waves of energy delivered to the vagus nerve elicit a euphoric relaxation response<\/p>",
+            "link_title": "More info",
+            "link": "",
+            "link_title2": "Order Now",
+            "link2": "shopify:\/\/products\/verelief-mini",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "04c14633-2939-41c9-9024-b0fce5d52f8a",
+        "section-slideshow-0",
+        "section-slideshow-1",
+        "78ec5e5e-6845-4858-84aa-eba7746b33be"
+      ],
+      "custom_css": [
+        ".section__title-text {font-size: 1.6em; line-height: 1.2;}",
+        ".home-carousel__text {font-size: 1.2em; max-width: 320px; line-height: 1.5;}"
+      ],
+      "settings": {
+        "slideshow_style": "minimal",
+        "title_size": 5,
+        "autoplay": true,
+        "autoplay_speed": 10,
+        "slideshow_height": "medium",
+        "slideshow_width": "full",
+        "overlay_strength": 10
+      }
+    },
+    "1e9fbf9b-a909-40e7-9a06-c55ca0e7815e": {
+      "type": "section-logo-list",
+      "blocks": {
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3_8b1e9833-4a57-4e2f-af31-61f8642780db.png",
+            "link": "https:\/\/news.asu.edu\/20180202-entrepreneurship-hoolest-wins-top-prize-asu-innovation-open"
+          }
+        },
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_4417b2a4-a98d-48b2-b99a-50383b2509d0.png",
+            "link": "https:\/\/vimeo.com\/281118327#t=1023s"
+          }
+        },
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2_b3e75a6e-d822-46e7-a99a-70c128ce1ecb.png",
+            "link": "https:\/\/fullcircle.asu.edu\/alumni\/from-a-bundle-of-nerves-to-centered-calm-curiosity-to-creation\/"
+          }
+        },
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/5.png",
+            "link": ""
+          }
+        },
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/CRLogo-Grey_9eafd018-8e25-4ae4-9dcb-9ff5734e8cc6.png",
+            "link": "https:\/\/starworldwidenetworks.com\/episodes\/nick-hool-the-hoolest-podcast"
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-1",
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-2",
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-3",
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-4",
+        "template--17024092438841__1e9fbf9b-a909-40e7-9a06-c55ca0e7815e-166935986712c3b46c-0"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "title": "Featured In",
+        "desc": "",
+        "grid": 4,
+        "style_desktop": "carousel",
+        "style_mobile": "carousel",
+        "link_title": "Shop now",
+        "link": "",
+        "bg_color": "#f2f2f2",
+        "content_style": "dark"
+      }
+    },
+    "168791200666255179": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "section-collection": {
+      "type": "section-collection",
+      "settings": {
+        "title": "Main Products",
+        "collection": "devices",
+        "mobile_layout": "grid",
+        "grid": 3,
+        "grid_mobile": "1",
+        "rows": 1,
+        "link_title": "Compare",
+        "link": "https:\/\/hoolest.com\/pages\/collections"
+      }
+    },
+    "b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e": {
+      "type": "section-image-text",
+      "blocks": {
+        "template--17024092438841__b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e-16693598671b261b9f-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ondev_Apps_3.png",
+            "bg_color": "#fafafa",
+            "title": "Relaxation You Can FEEL",
+            "desc": "<p>VeRelief is a patented rapid-relaxation product integrating advanced neurotechnology and bioelectronics. VeRelief directly stimulates the vagus nerve to improve mental recovery and maximize mental health. <\/p><p><strong>Precise vagus nerve activation.<br\/>Recover from a “fight or flight” response .<br\/>Calm a racing mind.<br\/>Improve sleep quality. <\/strong><\/p>",
+            "video": "https:\/\/youtu.be\/ZF-QVgsVflM",
+            "link_title": "Explore",
+            "link": "shopify:\/\/pages\/the-vagus-nerve"
+          }
+        },
+        "template--17024092438841__b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e-16693598671b261b9f-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ondev_Apps_4.png",
+            "bg_color": "#fafafa",
+            "title": "Designed With Purpose",
+            "desc": "<p>Whether in the workplace, in the car, at home, or on the go, VeRelief was designed to always be there in your time of need.<br\/><strong>Small <\/strong>and <strong>Portable<br\/>Wireless <\/strong>and <strong>Discreet<br\/>Robust Performance<br\/>Long Battery Life<br\/>No App Required<\/strong><\/p>",
+            "video": "",
+            "link_title": "About",
+            "link": "shopify:\/\/pages\/about"
+          }
+        },
+        "e5b01293-7d54-47b1-bd33-0698460e5b53": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ondev_Apps_6.png",
+            "bg_color": "#f0f0f0",
+            "title": "Clinically Proven",
+            "desc": "<p>In multiple placebo-controlled studies, VeRelelief demonstrated safe and significant recovery from fight or flight symptoms with just a few minutes of use.<\/p><p><strong>100% reported treatment was relaxing<br\/>36% decrease in state-anxiety<br\/>31% increase in HRV (rMSSD)<br\/>0 differences in safety and tolerability compared to placebo group<\/strong><\/p>",
+            "video": "",
+            "link_title": "View Research",
+            "link": "shopify:\/\/pages\/research"
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e-16693598671b261b9f-0",
+        "template--17024092438841__b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e-16693598671b261b9f-1",
+        "e5b01293-7d54-47b1-bd33-0698460e5b53"
+      ],
+      "settings": {}
+    },
+    "dbc8f727-0d4e-4a25-87c4-34e54333d9bd": {
+      "type": "section-text-columns",
+      "blocks": {
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-0": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1_3edbc279-5cef-47d3-b201-daf2a84251bf.png",
+            "title": "",
+            "sub_title": "",
+            "desc": "<p><a href=\"https:\/\/hoolest.webflow.io\/research\">100% of patients reported treatment to be relaxing***<\/a><\/p>"
+          }
+        },
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-1": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2_44596864-b9e7-4e92-9343-b2d3f775e9ff.png",
+            "title": "",
+            "sub_title": "",
+            "desc": "<p><a href=\"https:\/\/hoolest.webflow.io\/research\">36% Decrease in State-Anxiety*<\/a><\/p>"
+          }
+        },
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-2": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3_e48f1e9d-300e-4203-aae6-fe4f5059b93c.png",
+            "title": "",
+            "sub_title": "",
+            "desc": "<p><a href=\"https:\/\/hoolest.webflow.io\/research\">‍31% Increase in Heart Rate Variability (RMSSD)***<\/a><\/p>"
+          }
+        },
+        "8ed1353a-2194-4672-a418-668ea7643e84": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_98587e94-5c0e-4c2b-a67d-7ab13db428f5.png",
+            "title": "",
+            "sub_title": "",
+            "desc": "<p><a href=\"https:\/\/hoolest.webflow.io\/research\">19% Increase in HRV Amplitude*<\/a><\/p>"
+          }
+        },
+        "eeff6824-98cf-4622-b86d-e8ab2da8f599": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/5_6307521c-d352-4023-adcb-e46096a4bbb7.png",
+            "title": "",
+            "sub_title": "",
+            "desc": "<p><a href=\"https:\/\/hoolest.webflow.io\/research\">0 differences in safety and tolerability compared to placebo<\/a><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-0",
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-1",
+        "template--17024092438841__dbc8f727-0d4e-4a25-87c4-34e54333d9bd-1669359882e40b286f-2",
+        "8ed1353a-2194-4672-a418-668ea7643e84",
+        "eeff6824-98cf-4622-b86d-e8ab2da8f599"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Clinically Proven",
+        "desc": "<p>Built on a foundation of 5 years of research and development in a neurotechnology lab in Tempe Arizona, VeRelief demonstrated in placebo-controlled studies to safety and effectively calm nervous system activity with just a few minutes of use. <\/p>",
+        "content_align": "center",
+        "link_title": "Learn more",
+        "link": ""
+      }
+    },
+    "bfa0c1f0-1cac-4c45-aef9-68acf4807ae3": {
+      "type": "section-custom",
+      "blocks": {
+        "template--17024092438841__bfa0c1f0-1cac-4c45-aef9-68acf4807ae3-1676385641d7ff4d7c-0": {
+          "type": "text",
+          "settings": {
+            "title": "How It Works",
+            "text": "",
+            "link_title": "Learn more",
+            "link": "",
+            "align": "center",
+            "width": "1\/1"
+          }
+        },
+        "template--17024092438841__bfa0c1f0-1cac-4c45-aef9-68acf4807ae3-1676385641d7ff4d7c-1": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Remove_cap_to_power_on_device_and_increase_intensity_to_a_comfortable_setting_3_9f2aa15a-110b-4757-bf2f-f8836c400690.png",
+            "link": "",
+            "width": "1\/1"
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__bfa0c1f0-1cac-4c45-aef9-68acf4807ae3-1676385641d7ff4d7c-0",
+        "template--17024092438841__bfa0c1f0-1cac-4c45-aef9-68acf4807ae3-1676385641d7ff4d7c-1"
+      ],
+      "settings": {}
+    },
+    "335bbf04-b79b-4bdb-860c-579a6fffbbeb": {
+      "type": "section-image-grid",
+      "blocks": {
+        "template--17024092438841__335bbf04-b79b-4bdb-860c-579a6fffbbeb-1677197379f4f2cfb5-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_3166.jpg",
+            "image_alignment": "center",
+            "text_alignment": "bottom",
+            "title": "Power On",
+            "text": "Remove cap to power on device and increase intensity to a comfortable setting",
+            "link": ""
+          }
+        },
+        "template--17024092438841__335bbf04-b79b-4bdb-860c-579a6fffbbeb-1677197379f4f2cfb5-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Step_2_a_1.jpg",
+            "image_alignment": "center",
+            "text_alignment": "bottom",
+            "title": "Apply Device",
+            "text": "Apply the gel tips to the vagus nerve on the side of the neck just below the ear (tympanomastoid fissure)",
+            "link": ""
+          }
+        },
+        "e82f36d8-81d8-4545-b8f4-657ca0160956": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Step_3____1.jpg",
+            "image_alignment": "center",
+            "text_alignment": "bottom",
+            "title": "Rest and Recover",
+            "text": "Take a deep breath, embrace the sensations, and experience soothing relief fast",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__335bbf04-b79b-4bdb-860c-579a6fffbbeb-1677197379f4f2cfb5-0",
+        "template--17024092438841__335bbf04-b79b-4bdb-860c-579a6fffbbeb-1677197379f4f2cfb5-1",
+        "e82f36d8-81d8-4545-b8f4-657ca0160956"
+      ],
+      "settings": {
+        "featured": false,
+        "height": "medium",
+        "width": "full",
+        "overlay_strength": 30
+      }
+    },
+    "section-testimonials": {
+      "type": "section-testimonials",
+      "blocks": {
+        "ac1249aa-f012-4fb0-bb5d-c07285c74384": {
+          "type": "text",
+          "settings": {
+            "media": "stars-brand",
+            "image_round": true,
+            "text": "<p>The only other products or methods that provide a similar feeling as the VeRelief I know of are Wim Hoff and Cannabis. This is the best product I’ve ever tried.<\/p>",
+            "name": "James A.",
+            "source": ""
+          }
+        },
+        "76407b0b-bae2-4abe-9350-b2d19cebfdbd": {
+          "type": "text",
+          "settings": {
+            "media": "stars-brand",
+            "image_round": true,
+            "text": "<p>Typically I can pinpoint where my anxiety is coming from and have learned how to manage it. Where VeRelief really helps me is when I’m feeling randomly anxious but don’t know where it is coming from. It settles down my thoughts and helps me move through the anxiety so I can move on with my day.<\/p>",
+            "name": "Christiana J",
+            "source": ""
+          }
+        },
+        "e8ef46a5-edd0-48c4-90ea-07442612eae3": {
+          "type": "text",
+          "settings": {
+            "media": "stars-brand",
+            "image_round": true,
+            "text": "<p>VeRelief helps me calm down.<\/p>",
+            "name": "Mordy G.",
+            "source": ""
+          }
+        },
+        "7eebf589-6953-47c4-bcea-c7559ef4235c": {
+          "type": "text",
+          "settings": {
+            "media": "stars-brand",
+            "image_round": true,
+            "text": "<p>After using VeRelief I am stress relieved and motivated.<\/p>",
+            "name": "Ian B.",
+            "source": ""
+          }
+        },
+        "40be749b-1074-4ab9-af42-7177e25c0315": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>It has stopped some panic attacks from getting worse and [felt like] I was melting into my bed. Complete mental and physical relaxation.<\/p>",
+            "name": "",
+            "source": "Case Study Patient with Panic Attacks"
+          }
+        },
+        "196a942f-3eac-454c-b60c-007fbf8591f1": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>Telling y’all this is live changing. For anyone struggling with any forms of anxiety, intrusive thoughts, the inability to relax, etc., let me put you on something. I bought the verelief mini and I don’t see a world where this is not needed.<\/p>",
+            "name": "Madi M",
+            "source": "Business Manager"
+          }
+        },
+        "section-testimonials-1": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>It was an out-of-body experience. I started thinking about other things while I was taking the test – we could use this for flight training, for people learning instrument training. I was having this ‘aha’ moment about how clear-headed I was. I seem to be sleeping better when using it at bedtime.<\/p>",
+            "name": "Greg S.",
+            "source": "Pilot"
+          }
+        },
+        "section-testimonials-2": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>Anxiety is a physical thing, we carry stress physically in our necks. I put Hoolest’s device on the nerve and it shakes the tension loose and relaxes it. Or if I have racing thoughts and use it before bed, it helps slow things down and clears them out. The device is a tool you can reach for that doesn’t have the chemical consequences or ups and downs.<\/p>",
+            "name": "Cassandra J.",
+            "source": "Yoga Coach"
+          }
+        },
+        "698dda24-e72a-4650-ba99-f7fcf5a227a2": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>I have to get this into the hands of every one of my patients, because vagal nerve stimulation is so important to the overall picture of health. I know by stimulating that vagal nerve system, we can activate the “rest and digest” system which is opposite of the “fight or flight”<\/p>",
+            "name": "Dr. Russel T. DACNB",
+            "source": ""
+          }
+        },
+        "853afc3a-5050-4cc8-939a-a4de5f207774": {
+          "type": "text",
+          "settings": {
+            "media": "quote",
+            "image_round": true,
+            "text": "<p>My clients have been asking me ‘what do you think about the device?’ and I’d say I like it. Its portable, its lightweight, its easy to use...I believe strongly in vagus nerve stimulation. I had a time where I was feeling really anxious and I got such great results using the device, it was really validating for me.<\/p>",
+            "name": "Sari L.,",
+            "source": "Occupational Therapist"
+          }
+        }
+      },
+      "block_order": [
+        "ac1249aa-f012-4fb0-bb5d-c07285c74384",
+        "76407b0b-bae2-4abe-9350-b2d19cebfdbd",
+        "e8ef46a5-edd0-48c4-90ea-07442612eae3",
+        "7eebf589-6953-47c4-bcea-c7559ef4235c",
+        "40be749b-1074-4ab9-af42-7177e25c0315",
+        "196a942f-3eac-454c-b60c-007fbf8591f1",
+        "section-testimonials-1",
+        "section-testimonials-2",
+        "698dda24-e72a-4650-ba99-f7fcf5a227a2",
+        "853afc3a-5050-4cc8-939a-a4de5f207774"
+      ],
+      "settings": {
+        "title": "Our Customers and Clinicians Love VeRelief",
+        "style_desktop": "carousel",
+        "style_mobile": "carousel",
+        "link_title": "Shop now",
+        "link": ""
+      }
+    },
+    "7a0201ec-30c0-491e-9dfe-6dd2c15aec4e": {
+      "type": "section-image-grid",
+      "blocks": {
+        "template--17024092438841__7a0201ec-30c0-491e-9dfe-6dd2c15aec4e-1669374148255be405-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Remove_cap_to_power_on_device_and_increase_intensity_to_a_comfortable_setting_1.png",
+            "image_alignment": "center",
+            "text_alignment": "bottom",
+            "title": "The New Standard in Rapid Relaxation",
+            "text": "Compare our products",
+            "link": "shopify:\/\/pages\/compare"
+          }
+        },
+        "template--17024092438841__7a0201ec-30c0-491e-9dfe-6dd2c15aec4e-1669374148255be405-1": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/63602d8aa511005661a363af_Keyhsot_earbud_case.410.png",
+            "image_alignment": "center",
+            "text_alignment": "bottom",
+            "title": "VeRelief",
+            "text": "Rapid Sympathetic Recovery via Vagus Nerve Stimulation",
+            "link": "shopify:\/\/products\/verelief-prime"
+          }
+        },
+        "43657e50-dff6-43d5-9d83-050814ef10b8": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "bg_color": "#f0f0f0",
+            "text_color": "default",
+            "title": "In Multiple VeRelief IRB-Approved Clinical Studies",
+            "text": "<p>100% of users reported it feels relaxing.<br\/>36% drop in state-anxiety after single use.<br\/>Active group was twice as relaxed as placebo group.<br\/>No differences in safety and tolerability compared to a placebo.<\/p>",
+            "link_text": "Learn more",
+            "link": "shopify:\/\/pages\/research"
+          }
+        }
+      },
+      "block_order": [
+        "template--17024092438841__7a0201ec-30c0-491e-9dfe-6dd2c15aec4e-1669374148255be405-0",
+        "template--17024092438841__7a0201ec-30c0-491e-9dfe-6dd2c15aec4e-1669374148255be405-1",
+        "43657e50-dff6-43d5-9d83-050814ef10b8"
+      ],
+      "settings": {
+        "featured": false,
+        "height": "medium",
+        "width": "full",
+        "overlay_strength": 20
+      }
+    },
+    "instastory-786": {
+      "type": "instagram_feed_story",
+      "settings": {}
+    },
+    "16904835313de39a24": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "1690483570840d17bb": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "170076781404871e2b": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "section-slideshow",
+    "1e9fbf9b-a909-40e7-9a06-c55ca0e7815e",
+    "168791200666255179",
+    "section-collection",
+    "b2ac5fa4-5d11-4b2e-9cdd-44f5bdad844e",
+    "dbc8f727-0d4e-4a25-87c4-34e54333d9bd",
+    "bfa0c1f0-1cac-4c45-aef9-68acf4807ae3",
+    "335bbf04-b79b-4bdb-860c-579a6fffbbeb",
+    "section-testimonials",
+    "7a0201ec-30c0-491e-9dfe-6dd2c15aec4e",
+    "instastory-786",
+    "16904835313de39a24",
+    "1690483570840d17bb",
+    "170076781404871e2b"
+  ]
+}

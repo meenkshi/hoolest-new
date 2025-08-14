@@ -1,0 +1,524 @@
+{% comment %}
+	------------------------------------------------------------
+
+	* SETUP STYLES
+
+	------------------------------------------------------------
+{% endcomment %}
+
+{%- capture additional_styles -%}
+  #shopify-section-{{ section.id }} {
+    --l-text-color: {{ section.settings.text_color }};
+    --l-primary-color: {{ section.settings.primary_color }};
+  }
+  #shopify-section-{{ section.id }} .l-header__logo {
+    --l-icon-width-desktop: {{ section.settings.logo_width_desktop }}px;
+    --l-icon-height-desktop: {{ section.settings.logo_height_desktop }}px;
+    --l-icon-width-tablet: {{ section.settings.logo_width_tablet }}px;
+    --l-icon-height-tablet: {{ section.settings.logo_height_tablet }}px;
+    --l-icon-width-mobile: {{ section.settings.logo_width_mobile }}px;
+    --l-icon-height-mobile: {{ section.settings.logo_height_mobile }}px;
+  }
+{%- endcapture -%}
+
+{% render 'A-general-section-styles', use_block_styles: true, additional_styles: additional_styles %}
+
+<l-header id="header" class="l-header__container l-flex l-items-center l-container l-header-type-{{ template.name }}">
+	{% comment %}
+		------------------------------------------------------------
+		* [GROUP] LOGO
+		------------------------------------------------------------
+	{% endcomment %}
+	<div class="l-header__logo l-block-icon l-text-none l-relative">
+		{%- if request.page_type == 'index' -%}
+			<h1 class="l-header__logo-heading l-h-full l-w-full">
+		{%- endif -%}
+		<a href="{{ routes.root_url }}" class="l-header__logo-link l-block l-link-tap l-h-full l-w-full">
+			{%- if section.settings.logo != blank -%}
+				{{
+					section.settings.logo
+					| image_url: width: section.settings.logo.width
+					| image_tag: preload: true, alt: shop.name, class: 'l-block l-w-full l-h-full l-object-fit-cover'
+				}}
+			{%- else -%}
+				<span class="l-inline-block l-block-text">{{ shop.name }}</span>
+			{%- endif -%}
+		</a>
+		{%- if request.page_type == 'index' -%}
+			</h1>
+		{%- endif -%}
+	</div>
+
+	{% comment %}
+		------------------------------------------------------------
+		* [GROUP] CONTROLS BUTTONS (DESKTOP)
+		------------------------------------------------------------
+	{% endcomment %}
+	<div class="l-header__group l-header__group--right l-flex l-items-center l-justify-end l-hidden-desktop">
+		<button
+			aria-label="{{ "layout.cart.title" | t }}"
+			title="{{ "layout.cart.title" | t }}"
+			class="l-header__controls-cart l-button-reset l-inline-flex l-flex-col l-items-center l-justify-center l-relative"
+			data-cart-link
+		>
+			<div class="l-header__controls-icon l-inline-flex l-button l-button--icon l-text-none">
+				{{ 'a-header-cart-icon.svg' | inline_asset_content }}
+			</div>
+
+			<span
+				class="l-header__controls-cartCount l-leading-1 l-inline-flex l-items-center l-justify-center{% if cart.item_count > 0 %} is-active{% endif %}"
+				data-cart-count
+			></span>
+		</button>
+
+		<button
+			id="mobileToggleHamburger"
+			class="l-header__menu-toggle l-button-reset l-flex l-items-center l-justify-center l-text-none l-link-tap l-relative"
+			aria-label="{{ 'layout.navigation.menu' | t }}"
+			title="{{ 'layout.navigation.menu' | t }}"
+		>
+			<svg
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				class="l-w-full l-h-full"
+				xmlns="http://www.w3.org/2000/svg"
+				width="30"
+				height="18"
+				viewBox="0 0 30 18"
+				fill="none"
+			>
+				<rect x="4" y="16" width="26" height="1" rx="1" fill="currentColor"></rect>
+				<rect x="10" y="8" width="20" height="1" rx="1" fill="currentColor"></rect>
+				<rect width="30" height="1" rx="1" fill="currentColor"></rect>
+			</svg>
+		</button>
+	</div>
+
+	{% comment %}
+		------------------------------------------------------------
+		* [GROUP] MENU LEVEL 1 (DESKTOP)
+		------------------------------------------------------------
+	{% endcomment %}
+	{% if section.settings.menu != blank %}
+		<ul
+			id="headerLv1Links"
+			class="l-header__menu-list l-list l-flex l-items-center l-justify-center l-flex-wrap l-h-full l-hidden-max-desktop"
+		>
+			{% for link in section.settings.menu.links %}
+				<li
+					class="l-header__menu-item l-header__menu-item--lv1 l-inline-block l-relative l-header__menu-item--{{ link.handle }}"
+				>
+					<a
+						href="{{ link.url }}"
+						class="l-header__menu-link l-header__menu-link--lv1 l-inline-flex l-items-center l-text-none"
+						aria-label="{{ link.title }}"
+						title="{{ link.title }}"
+					>
+						<span class="l-header__menu-label l-header__menu-label--lv1 l-inline-flex l-items-center l-block-text l-leading-1 l-h-full l-relative">
+							{{- link.title | escape -}}
+						</span>
+						{% if link.links.size > 0 %}
+							<svg
+								aria-hidden="true"
+								class="l-header__menu-icon l-inline-flex"
+								width="20"
+								height="20"
+								viewBox="0 0 20 20"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						{% endif %}
+					</a>
+
+					{% if link.links.size > 0 %}
+						<ul class="l-header__menu-submenu l-list">
+							{% for sub_link in link.links %}
+								<a
+									href="{{ sub_link.url }}"
+									class="l-header__menu-subLink l-flex l-items-center l-w-full l-text-none l-block-text"
+									aria-label="{{ sub_link.title }}"
+									title="{{ sub_link.title }}"
+								>
+									{{- sub_link.title | escape -}}
+								</a>
+							{% endfor %}
+						</ul>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
+
+	{% comment %}
+		------------------------------------------------------------
+		* [GROUP] CONTROLS BUTTONS (DESKTOP)
+		------------------------------------------------------------
+	{% endcomment %}
+	<div class="l-header__group l-header__group--right l-flex l-items-center l-justify-end l-hidden-max-desktop">
+		<a
+			href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+			rel="nofollow"
+			aria-label="{{ "customer.login.title" | t }}"
+			title="{{ "customer.login.title" | t }}"
+			class="l-header__controls-customer l-button-reset l-inline-flex l-flex-col l-items-center l-justify-center l-relative"
+		>
+			<div class="l-header__controls-icon l-inline-flex l-button l-button--icon l-text-none">
+				{{ 'a-header-profile-icon.svg' | inline_asset_content }}
+			</div>
+			<span class="l-header__controls-label l-inline-block l-text-center l-leading-1">
+				{% if customer %}
+					{{ 'customer.account.title' | t }}
+				{% else %}
+					{{ 'customer.login.sign_in' | t }}
+				{% endif %}
+			</span>
+		</a>
+
+		<button
+			aria-label="{{ "layout.cart.title" | t }}"
+			title="{{ "layout.cart.title" | t }}"
+			class="l-header__controls-cart l-button-reset l-inline-flex l-flex-col l-items-center l-justify-center l-relative"
+			data-cart-link
+		>
+			<div class="l-header__controls-icon l-inline-flex l-button l-button--icon l-text-none">
+				{{ 'a-header-cart-icon.svg' | inline_asset_content }}
+			</div>
+
+			<span class="l-header__controls-label l-inline-block l-text-center l-leading-1">
+				{{ 'layout.cart.title' | t }}
+			</span>
+
+			<span
+				class="l-header__controls-cartCount l-leading-1 l-inline-flex l-items-center l-justify-center"
+				data-cart-count
+			>
+				{{- cart.item_count -}}
+			</span>
+		</button>
+	</div>
+</l-header>
+
+{% comment %}
+	------------------------------------------------------------
+	* [COMPONENT] MENUS DRAWER MOBILE
+	------------------------------------------------------------
+{% endcomment %}
+
+<l-header-drawer-mobile class="l-headerDrawerMb l-block l-overflow-hidden l-relative l-hidden-desktop l-hidden">
+	<div
+		data-inner
+		class="l-headerDrawerMb__inner l-flex l-flex-col l-w-full l-h-full l-overflow-y-auto l-overflow-x-hidden l-scrollbar--hidden l-transition-default"
+	>
+		<div class="l-headerDrawerMb__header l-flex l-items-center l-justify-between">
+			<div class="l-header__logo l-block-icon l-text-none l-relative">
+				<a href="{{ routes.root_url }}" class="l-header__logo-link l-block l-link-tap l-h-full l-w-full">
+					{%- if section.settings.mobile_drawer_logo != blank -%}
+						{{
+							section.settings.mobile_drawer_logo
+							| image_url: width: section.settings.mobile_drawer_logo.width
+							| image_tag: preload: true, alt: shop.name, class: 'l-block l-w-full l-h-full l-object-fit-cover'
+						}}
+					{%- else -%}
+						<span class="l-inline-block l-block-text">{{ shop.name }}</span>
+					{%- endif -%}
+				</a>
+			</div>
+
+			<button data-header-close class="l-headerDrawerMb__close l-button l-button-reset l-inline-flex l-ml-auto">
+				<svg
+					aria-hidden="true"
+					fill="currentColor"
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+			</button>
+		</div>
+
+		{%- for link_lv_1 in section.settings.menu.links -%}
+			{%- if link_lv_1.links.size > 1 -%}
+				<l-collapsible-tab class="l-headerDrawerMb__collapsible  l-headerDrawerMb__collapsible--lv1 l-block">
+					<button
+						class="l-headerDrawerMb__collapsible-button l-block-text l-button-reset l-flex l-items-center l-cursor-pointer l-relative l-w-full "
+						data-trigger
+					>
+						{{ link_lv_1.title }}
+						<div class="l-headerDrawerMb__collapsible-icon l-text-none">
+							<svg
+								aria-hidden="true"
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="#000"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								class="l-w-full l-h-full"
+							>
+								<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" />
+							</svg>
+						</div>
+					</button>
+					<div
+						class="l-headerDrawerMb__collapsible-content l-transition-default l-overflow-hidden"
+						data-content
+						hidden
+					>
+						{%- for link_lv_2 in link_lv_1.links -%}
+							{%- if link_lv_2.links.size > 1 -%}
+								<l-collapsible-tab class="l-headerDrawerMb__collapsible l-headerDrawerMb__collapsible--lv2 l-block">
+									<button
+										class="l-headerDrawerMb__collapsible-button l-block-text l-button-reset l-flex l-items-center l-cursor-pointer l-relative l-w-full "
+										data-trigger
+									>
+										{{ link_lv_2.title }}
+										<div class="l-headerDrawerMb__collapsible-icon l-text-none"></div>
+									</button>
+									<div
+										class="l-headerDrawerMb__collapsible-content l-transition-default l-overflow-hidden"
+										data-content
+										hidden
+									>
+										{%- for link_lv_3 in link_lv_2.links -%}
+											<a
+												href="{{ link_lv_3.url }}"
+												class="l-headerDrawerMb__link l-headerDrawerMb__link--lv3 l-inline-flex l-items-center l-block-text l-w-full l-transition-default"
+												aria-label="{{ link_lv_3.title }}"
+												title="{{ link_lv_3.title }}"
+											>
+												<span class="l-headerDrawerMb__link-checkbox"></span>
+												{{ link_lv_3.title | escape }}
+											</a>
+										{%- endfor -%}
+									</div>
+								</l-collapsible-tab>
+							{%- else -%}
+								<div class="l-headerDrawerMb__item l-headerDrawerMb__item--lv2 l-inline-block l-relative l-w-full">
+									<a
+										href="{{ link_lv_2.url }}"
+										class="l-headerDrawerMb__link l-headerDrawerMb__link--lv2 l-inline-flex l-block-text l-w-full l-transition-default"
+										aria-label="{{ link_lv_2.title }}"
+										title="{{ link_lv_2.title }}"
+									>
+										{{ link_lv_2.title | escape }}
+									</a>
+								</div>
+							{%- endif -%}
+						{%- endfor -%}
+					</div>
+				</l-collapsible-tab>
+			{%- else -%}
+				<a
+					href="{{ link_lv_1.url }}"
+					class="l-headerDrawerMb__link l-headerDrawerMb__link--lv1 l-inline-flex l-block-text l-w-full l-transition-default"
+					aria-label="{{ link_lv_1.title }}"
+					title="{{ link_lv_1.title }}"
+				>
+					{{- link_lv_1.title | escape -}}
+				</a>
+			{%- endif -%}
+		{%- endfor -%}
+
+		<div class="l-headerDrawerMb__footer">
+			<a
+				href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+				rel="nofollow"
+				aria-label="{{ "customer.login.title" | t }}"
+				title="{{ "customer.login.title" | t }}"
+				class="l-headerDrawerMb__link l-headerDrawerMb__link--lv1 l-headerDrawerMb__link--account l-inline-flex l-items-center l-block-text l-w-full l-transition-default"
+			>
+				<svg
+					aria-hidden="true"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M4.27148 18.3457C4.27148 18.3457 6.5005 15.5 12.0005 15.5C17.5005 15.5 19.7296 18.3457 19.7296 18.3457" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+
+				{% if customer %}
+					{{ 'customer.account.title' | t }}
+				{% else %}
+					{{ 'customer.login.sign_in' | t }}
+				{% endif %}
+			</a>
+		</div>
+	</div>
+</l-header-drawer-mobile>
+
+{% schema %}
+{
+	"name": "A - Header",
+	"limit": 1,
+	"class": "l-header l-section--background",
+	"tag": "header",
+	"enabled_on": { "groups": ["header"] },
+	"settings": [
+		{
+			"type": "header",
+			"content": "1️⃣ Menus"
+		},
+		{
+			"type": "link_list",
+			"id": "menu",
+			"label": "Menu"
+		},
+		{
+			"type": "header",
+			"content": "2️⃣ Logo"
+		},
+		{
+			"type": "image_picker",
+			"id": "logo",
+			"label": "Logo"
+		},
+		{
+			"type": "image_picker",
+			"id": "mobile_drawer_logo",
+			"label": "Mobile Drawer Logo"
+		},
+		{
+			"type": "paragraph",
+			"content": "2️⃣ 1️⃣ Desktop"
+		},
+		{
+			"type": "number",
+			"id": "logo_width_desktop",
+			"label": "Width",
+			"default": 60
+		},
+		{
+			"type": "number",
+			"id": "logo_height_desktop",
+			"label": "Height",
+			"default": 60
+		},
+		{
+			"type": "paragraph",
+			"content": "2️⃣ 2️⃣ Tablet"
+		},
+		{
+			"type": "number",
+			"id": "logo_width_tablet",
+			"label": "Width",
+			"default": 60
+		},
+		{
+			"type": "number",
+			"id": "logo_height_tablet",
+			"label": "Height",
+			"default": 60
+		},
+		{
+			"type": "paragraph",
+			"content": "2️⃣ 3️⃣ Mobile"
+		},
+		{
+			"type": "number",
+			"id": "logo_width_mobile",
+			"label": "Width",
+			"default": 60
+		},
+		{
+			"type": "number",
+			"id": "logo_height_mobile",
+			"label": "Height",
+			"default": 60
+		},
+		{
+			"type": "header",
+			"content": "Colors"
+		},
+		{
+			"type": "color",
+			"id": "text_color",
+			"label": "Text Color",
+			"default": "#fff"
+		},
+		{
+			"type": "color",
+			"id": "primary_color",
+			"label": "Primary",
+			"default": "#2C99CE"
+		},
+		{
+			"type": "header",
+			"content": "1️⃣ Container"
+		},
+		{
+			"type": "checkbox",
+			"id": "full_width",
+			"label": "Enable Full Width",
+			"default": false
+		},
+		{
+			"type": "select",
+			"id": "hoz_pad",
+			"label": "Horizontal Padding",
+			"default": "all",
+			"options": [
+				{ "value": "", "label": "Default" },
+				{ "value": "all", "label": "All Screens" },
+				{ "value": "only-mobile", "label": "Only on Mobile screens" },
+				{ "value": "from-mobile", "label": "From Mobile screens" },
+				{ "value": "from-tablet", "label": "From Tablet screens" },
+				{ "value": "from-desktop", "label": "From Desktop screens" }
+			]
+		},
+		{
+			"type": "number",
+			"id": "container_width",
+			"label": "Width",
+			"default": 1440
+		},
+		{
+			"type": "color",
+			"id": "background_color",
+			"label": "Background"
+		},
+		{
+			"type": "paragraph",
+			"content": "Or"
+		},
+		{
+			"type": "image_picker",
+			"id": "background_image",
+			"label": "Image"
+		},
+		{
+			"type": "header",
+			"content": "👨🏽‍💻 Developer"
+		},
+		{
+			"type": "text",
+			"id": "custom_classes",
+			"label": "Custom Classes"
+		},
+		{
+			"type": "textarea",
+			"id": "custom_css",
+			"label": "Custom CSS",
+			"info": "Use #sectionId to target the section"
+		}
+	],
+	"blocks": [],
+	"presets": [
+		{
+			"name": "A - Header"
+		}
+	]
+}
+{% endschema %}

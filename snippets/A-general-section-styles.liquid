@@ -1,0 +1,173 @@
+{% comment %}
+	Renders section standard styles based on the section settings.
+
+	Accepts:
+	- use_image_ratio_styles: {Boolean} The image ratio styles to use. Default is 'origin_image_ratio'. (optional)
+	- section_image: {Object} The section image object. (optional)
+	- section_image_mobile: {Object} The section image mobile object. (optional)
+
+	- use_block_styles: {String} The block styles to use. Default is 'true'. (optional)
+	- block_properties: {Boolean} The block properties to use. Default is 'padding,size,width'. (optional)
+
+	- additional_styles: {String} Additional styles to apply. (optional)
+	Usage:
+	{% render 'A-general-section-styles' %}
+{% endcomment %}
+
+{%- capture section_selector -%}#shopify-section-{{ section.id }}{%- endcapture -%}
+
+{% comment %}
+	------------------------------------------------------------
+
+	STANDARD STYLES
+
+	------------------------------------------------------------
+{% endcomment %}
+{%- capture standard_styles -%}
+  {% comment %}
+    -------------------------------------------
+    * COLUMNS SETTINGS
+    -------------------------------------------
+  {% endcomment %}
+
+  {% if section.settings.enable_custom_width %}
+    --l-column-width-mobile: {{ section.settings.custom_column_width_mobile }};
+    --l-column-width-tablet: {{ section.settings.custom_column_width_tablet }};
+    --l-column-width-desktop: {{ section.settings.custom_column_width_desktop }};
+
+    --l-flex-cols-mobile: {{ section.settings.flex_cols_mobile }};
+    --l-flex-cols-tablet: {{ section.settings.flex_cols_tablet }};
+    --l-flex-cols-desktop: {{ section.settings.flex_cols_desktop }};
+  {% elsif section.settings.column_width_mobile != blank %}
+    --l-column-width-mobile: {{ section.settings.column_width_mobile | split: '_' | first }};
+    --l-column-width-tablet: {{ section.settings.column_width_tablet | split: '_' | first }};
+    --l-column-width-desktop: {{ section.settings.column_width_desktop | split: '_' | first }};
+
+    --l-flex-cols-mobile: {{ section.settings.column_width_mobile | split: '_' | last }};
+    --l-flex-cols-tablet: {{ section.settings.column_width_tablet | split: '_' | last }};
+    --l-flex-cols-desktop: {{ section.settings.column_width_desktop | split: '_' | last }};
+  {% endif %}
+
+
+  {% comment %}
+  -------------------------------------------
+  * STANDARD STYLES
+  -------------------------------------------
+  {% endcomment %}
+
+  --l-container-width: {% if section.settings.full_width %}100%{% else %}{{ section.settings.container_width }}px{% endif %};
+
+  --l-container-bg: {{ section.settings.content_background_color }};
+  {%- assign background_image = section.settings.background_image -%}
+  {% if section.settings.background_image != blank %}
+    --l-section-background: url("{{ background_image | image_url: width: 3600 }}") {{ background_image.presentation.focal_point.x }}% {{ background_image.presentation.focal_point.y }}%;
+  {% else %}
+    --l-section-background: {{ section.settings.background_color }};
+  {% endif %}
+
+  --l-section-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+  --l-section-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  --l-section-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+  --l-section-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+
+  --l-section-margin-top-mobile: {{ section.settings.margin_top_mobile }}px;
+  --l-section-margin-bottom-mobile: {{ section.settings.margin_bottom_mobile }}px;
+  --l-section-margin-top-desktop: {{ section.settings.margin_top_desktop }}px;
+  --l-section-margin-bottom-desktop: {{ section.settings.margin_bottom_desktop }}px;
+{%- endcapture -%}
+
+{% comment %}
+	------------------------------------------------------------
+
+	BLOCKS STYLES
+
+	------------------------------------------------------------
+{% endcomment %}
+{%- if use_block_styles -%}
+	{%- assign dimension_list = 'padding,size,width' | split: ',' -%}
+	{%- capture default_properties -%}
+    max_width,
+
+    title_font_size_mobile,
+    title_font_size_desktop,
+    title_font_weight,
+    title_color,
+    title_padding_bottom_mobile,
+    title_padding_bottom_desktop,
+
+    content_font_size_mobile,
+    content_font_size_desktop,
+    content_font_weight,
+    content_color,
+    content_padding_bottom_mobile,
+    content_padding_bottom_desktop,
+
+    button_text_color,
+    button_bg_color,
+    button_border_color,
+    button_hover_text_color,
+    button_hover_bg_color,
+    button_hover_border_color,
+    button_padding_bottom_mobile,
+    button_padding_bottom_desktop
+    {%- endcapture -%}
+	{%- assign default_properties_list = block_properties
+		| append: default_properties
+		| escape
+		| strip_html
+		| split: ','
+	-%}
+
+	{%- capture blocks_styles -%}
+    {%- for block in section.blocks -%}
+      {%- capture block_class -%}.{{ section.id }}-{{ block.id }}{%- endcapture -%}
+
+      {{ block_class }} {
+        {%- for property in default_properties_list -%}
+          {%- assign block_setting = property | strip_html | strip_newlines | escape -%}
+          {%- assign use_pixel = false -%}
+          {% for dimension_value in dimension_list %}
+            {% if block_setting contains dimension_value %}
+              {%- assign use_pixel = true -%}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+
+          {% if block.settings[block_setting] != blank %}
+          {{- block_setting | replace: '_', '-' | prepend: '--l-' -}}: {{- block.settings[block_setting] -}}{%- if use_pixel %}px{%- endif -%};
+          {% endif %}
+        {%- endfor -%}
+      }
+
+      {% if block.settings.custom_css != blank %}
+        {{- block.settings.custom_css |  replace: '#blockId', block_class -}}
+      {% endif %}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+{% comment %}
+	------------------------------------------------------------
+
+	CUSTOM CSS
+
+	------------------------------------------------------------
+{% endcomment %}
+{%- capture custom_css_styles -%}
+  {{ section.settings.custom_css |  replace: '#sectionId', section_selector }}
+{%- endcapture -%}
+
+{%- capture section_all_styles -%}
+  {{- standard_styles -}}
+  {{- image_ratio_styles -}}
+{%- endcapture -%}
+
+{% style %}
+	{{ section_selector }} {
+	  {{- section_all_styles | strip_newlines | strip_html | strip |  replace: '  ', '' -}}
+	}
+
+	{{- blocks_styles | strip_newlines | strip_html | strip | replace: '  ', '' -}}
+	{{- custom_css_styles | strip_newlines | strip_html | strip | replace: '  ', '' -}}
+	{{- additional_styles | strip_newlines | strip_html | strip | replace: '  ', '' -}}
+{% endstyle %}

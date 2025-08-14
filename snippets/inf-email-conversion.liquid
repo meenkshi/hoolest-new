@@ -1,0 +1,36 @@
+<script type="lazyJs">
+(function(){
+window.dataLayer = window.dataLayer || [];
+window.addEventListener("klaviyoForms", function(e) { 
+  if (e.detail.type === 'submit') {
+    var formEmail = e.detail.metaData.$email;
+
+    window.dataLayer.push({
+      'event': 'modalSubmit',
+      'formEmail': formEmail
+    });
+
+    var fireConversion = function(EFOjbect, email) {
+      EFOjbect.conversion({
+        aid: 27,
+        event_id: 66,
+        email: email,
+        verification_token: 'gyxxMWSHlDZcrk1ambNqTuMFmJuSZ0'
+      });
+    }
+    
+    if (typeof EF === 'object') {
+      fireConversion(EF, formEmail);
+    } else {
+      var script = document.createElement('script');
+      script.onload = function() { 
+        fireConversion(EF, formEmail);
+      }
+      script.src ='https://partnerships.hoolest.com/scripts/sdk/everflow.js';
+      script.async = true;
+      document.head.appendChild(script); 
+    }
+  }
+});
+})(window);
+</script>

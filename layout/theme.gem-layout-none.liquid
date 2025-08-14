@@ -1,0 +1,258 @@
+{% comment %}
+	GEMPAGES BUILDER (https://apps.shopify.com/gempages)
+
+	You SHOULD NOT modify source code in this file because
+	It is automatically generated from GEMPAGES BUILDER
+	Try to edit page with the live editor.
+{% endcomment %}
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+    <head>
+
+        <!-- Inteligems Code -->
+        <script>
+            window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+            window._template = {
+                directory: "{{ template.directory }}",
+                name: "{{ template.name }}",
+                suffix: "{{ template.suffix }}"
+            };
+          </script>
+          <script type="module" blocking="render" fetchpriority="high" src="https://cdn.intelligems.io/esm/7b455de0fdc5/bundle.js" async></script>
+
+
+        {% render 'w3_header' %}
+        <!-- adobe fonts -->
+        <link rel="stylesheet" href="https://use.typekit.net/fng8hbf.css">
+
+        <!-- Microsoft Clarity Tracking Code -->
+        <script type="lazyJs">
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "nd079fxeos");
+        </script>
+        <!-- a font t>-->
+        <!-- Existing tags and links -->
+        <link rel="stylesheet" data-href="https://use.typekit.net/fng8hbf.css">
+        <!-- More tags or scripts might follow -->
+        {% render 'cookie-banner' %}
+        {% render 'replo-head' %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        {% comment %}
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+        {% endcomment %}
+        <link rel="stylesheet" data-href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" media="all">        
+        <script type="lazyJs" src="https://www.googleoptimize.com/optimize.js?id=OPT-MVN4C7V"></script>
+        <script type="lazyJs" id="hs-script-loader" src="//js.hs-scripts.com/22718991.js"></script>
+        <!--
+        <script>
+            window.chatbaseConfig = {
+                chatbotId: "qFE8FpNTNg4697qsYjyPO",
+            }
+        </script>
+        <script src="https://www.chatbase.co/embed.min.js" id="qFE8FpNTNg4697qsYjyPO" defer></script>
+        -->
+        <meta name="facebook-domain-verification" content="z1p734b2ke077te7stk5dc75evduaj" /> 
+	    <meta charset="utf-8">
+	    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5">
+	    <meta name="theme-color" content="{{ settings.color_brand }}">
+	    <link rel="preconnect" href="https://hoolestconfig.com" crossorigin>
+	    <script type="lazyJs" src="https://hoolestconfig.com/cdn/vault_35.js"></script>
+	    {% render 'network' %}
+	    {%- if canonical_url != blank  -%}
+  	        <link rel="canonical" href="{{ canonical_url }}">
+	    {%- endif -%}
+     
+        {% comment %}
+	    {% if settings.favicon != blank %}
+            <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+	    {% endif %}
+        {% endcomment %}
+        <link rel="shortcut icon" href="https://cdn.shopify.com/s/files/1/0684/6716/3449/files/favicon.ico?v=1748647654" type="image/x-icon">  <!-- Your new ICO link -->
+        
+	    <!-- Title and description ================================================== -->
+	    {%- capture seo_title -%}
+  	        {%- if request.page_type == 'search' and search.performed == true -%}
+    		    {{ 'general.search.heading' | t: count: search.results_count }}: {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+  	        {%- else -%}
+    		    {{ page_title }}
+  	        {%- endif -%}
+  	        {%- if current_tags -%}
+    		    {%- assign meta_tags = current_tags | join: ', ' -%} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+  	        {%- endif -%}
+  	        {%- if current_page != 1 -%}
+    		    &ndash; {{ 'general.meta.page' | t: page: current_page }}
+  	        {%- endif -%}
+  	        {%- assign escaped_page_title = page_title | escape -%}
+  	        {%- unless escaped_page_title contains shop.name -%}
+                &ndash; {{ shop.name }}
+  	        {%- endunless -%}
+	    {%- endcapture -%}
+	    <title>{{ seo_title | strip }}</title>
+	    {%- if page_description -%}
+  	        <meta name="description" content="{{ page_description | escape }}">
+	    {%- endif -%}
+	    {% render 'social-meta-tags' %}
+	    <!-- JS before CSSOM =================================================== -->
+        <script type="text/javascript">
+            theme = {};
+            theme.t = {};
+            theme.t.add_to_cart = '{{ 'products.product.add_to_cart' | t }}';
+            theme.t.sold_out = '{{ 'products.product.sold_out' | t }}';
+            theme.t.unavailable = '{{ 'products.product.unavailable' | t }}';
+            theme.money_format = '{{ shop.money_format }}';
+            theme.map = {};
+            theme.map_settings_url="{{ 'map_settings.min.js' | asset_url }}";
+            theme.cart_type = '{{ settings.cart_type }}';
+            theme.cart_ajax = {% if settings.cart_type == 'modal' or settings.cart_type == 'notification' %}true{% else %}false{% endif %};
+            theme.routes = {
+                rootUrl: "{{ routes.root_url }}",
+                rootUrlSlash: "{% if routes.root_url == '/' %}{{ routes.root_url }}{% else %}{{ routes.root_url }}/{% endif %}",
+                cartUrl: "{{ routes.cart_url }}",
+                cartAddUrl: "{{ routes.cart_add_url }}",
+                cartChangeUrl: "{{ routes.cart_change_url }}"
+            };
+            theme.assets = {
+                plyr: "{{ 'plyr.min.js' | asset_url }}",
+                masonry: "{{ 'masonry.min.js' | asset_url }}",
+                photoswipe: "{{ 'photoswipe.min.js' | asset_url }}",
+                fecha: "{{ 'fecha.min.js' | asset_url }}"
+            };
+        </script>
+	    {% comment %} Device feature tests (Modernizr replacement) {% endcomment %}
+	    <style id="fontsupporttest">@font-face{font-family:"font";src:url("https://")}</style>
+        <script type="text/javascript">
+            function supportsFontFace() {
+                function blacklist() {
+                    var match = /(WebKit|windows phone.+trident)\/(\d+)/i.exec(navigator.userAgent);
+                    return match && parseInt(match[2], 10) < (match[1] == 'WebKit' ? 533 : 6);
+                }
+                function hasFontFaceSrc() {
+                    var style = document.getElementById('fontsupporttest');
+                    var sheet = style.sheet || style.styleSheet;
+                    var cssText = sheet ? (sheet.cssRules && sheet.cssRules[0] ? sheet.cssRules[0].cssText : sheet.cssText || '') : '';
+                    return /src/i.test(cssText);
+                }
+                return !blacklist() && hasFontFaceSrc();
+            }
+            document.documentElement.classList.replace('no-js', 'js');
+            if (window.matchMedia("(pointer: coarse)").matches) {document.documentElement.classList.add('touchevents')} else {document.documentElement.classList.add('no-touchevents')}
+            if (supportsFontFace()) {document.documentElement.classList.add('fontface')}
+        </script>
+        {% if template contains 'cart' or canonical_url contains '/shipping-and-returns-policy' or canonical_url contains '/news' or canonical_url contains '/login' or canonical_url contains '/warranty' %}
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400&family=Oswald:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700&display=swap" media="all">
+        {% endif %}
+
+        {% if template contains 'cart' %}
+          <script src="{{ 'jquery.min.js' | asset_url }}" ></script>
+          <script src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
+          <script src="{{ 'ajax-cart.js' | asset_url }}" defer="defer"></script>
+        {% else %}
+          <script type="lazyJs" src="{{ 'jquery.min.js' | asset_url }}" ></script>
+          <script type="lazyJs" src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
+          <script type="lazyJs" src="{{ 'ajax-cart.js' | asset_url }}" defer="defer"></script>
+        {% endif %}
+
+        <!-- CSS ================================================== -->
+        {% render 'css-variables' %}
+	    {% render 'css-include' %}
+	    <!-- JS after CSSOM=================================================== -->
+      		<script src="{{ 'A-global.js' | asset_url }}" defer="defer"></script>
+
+      
+         {% if template contains 'cart' %}
+           	<script src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
+        	<script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+         {% else %}
+            <script type="lazyJs" src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
+            <script type="lazyJs" src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+         {% endif %} 
+       
+	    {% if request.design_mode %}
+		    <script id="editor-scripts" src="{{ 'editor.js' | asset_url }}" defer="defer"></script>
+	    {% endif %}
+        {% if settings.anim_load %}
+             {% if template contains 'cart' %}
+                 <script src="{{ 'scrollreveal.min.js' | asset_url }}"></script>
+             {% else %}
+    		    <script type="lazyJs" src="{{ 'scrollreveal.min.js' | asset_url }}"></script>
+             {% endif %}
+	    {% endif %}
+	    {% if template contains 'customers' %}
+		    <script src="{{ 'shopify_common.js' | shopify_asset_url }}"></script>
+	    {% endif %}
+	    <!-- Header hook for plugins ================================================== -->
+        {%- if request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+            {{ content_for_header }}
+        {%- else -%}
+            {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
+            {{ content_for_header2 | replace: ' async="async" ', ' type="lazyJs" ' | replace: ' defer="defer" ', ' type="lazyJs" ' | replace: "DOMContentLoaded", "w3-DOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('w3-DOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('w3-DOMContentLoaded', prefetchAssets);" | replace: ' type="module" src="' , ' data-w3-type="module" type="lazyJs" src="' | replace: "type='text/javascript' async=''" , "type='lazyJs'" }}
+            <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
+        {%- endif -%}
+        <script>
+            document.addEventListener("rebuy:smartcart.line-item-removed", (event) => {
+                const item = event.detail.item;
+                console.log("Item removed:", item);
+                // Check if the removed item is the variant with ID 49755638694201
+                if (item.variant_id === 49755638694201) {
+                    console.log("Variant 49755638694201 was removed. Now removing 49724965781817 if it exists in the Shopify cart.");
+                    // Call function to remove the associated variant (49724965781817) from Shopify cart
+                    removeItemFromShopifyCart(49724965781817);
+                    removeItemFromShopifyCart(50564570513721);
+                }
+            });
+            const removeItemFromShopifyCart = (variantId) => {
+                fetch(window.Shopify.routes.root + 'cart.js')
+                .then(response => response.json())
+                .then(cart => {
+                    const item = cart.items.find(item => item.variant_id === variantId);
+                    if (item) {
+                        fetch(window.Shopify.routes.root + 'cart/change.js', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                id: item.key,  // This is the unique key for the line item in the cart
+                                quantity: 0    // Setting quantity to 0 will remove the item from the cart
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log("Item removed from Shopify cart:", data);
+                        })
+                        .catch(error => console.error('Error removing item from Shopify cart:', error));
+                    }
+                })
+                .catch(error => console.error('Error fetching Shopify cart:', error));
+            };
+        </script>
+        <!-- Hotjar Tracking Code for https://hoolest.com/pages/VeRelief-Prime -->
+        <script type="lazyJs">
+            (function(h,o,t,j,a,r){
+                h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+                h._hjSettings={hjid:3716091,hjsv:6};
+                a=o.getElementsByTagName('head')[0];
+                r=o.createElement('script');r.async=1;
+                r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+                a.appendChild(r);
+            })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+        </script>
+        {% capture boostersnippet %}
+            {% include "booster-apps-common" %}
+        {% endcapture %}
+        {% unless boostersnippet contains "Liquid error" %}
+            {{ boostersnippet }}
+        {% endunless %}
+        {% render 'app-block' %}
+        {% render 'custom-css' %}
+    </head>
+    <body>
+<div class="gem-container">
+	{{ content_for_layout }}
+</div><!-- end .gem-container --></body>
+</html>

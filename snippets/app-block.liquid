@@ -1,0 +1,53 @@
+<!-- BEGIN app block: shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507 -->
+<script type="lazyJs" src="https://static.klaviyo.com/onsite/js/R7wDrD/klaviyo.js?company_id=R7wDrD"></script>
+<script type="lazyJs">!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();</script>
+{% if template contains 'product' %}
+    <script type="lazyJs" id="viewed_product">
+        if (item == null) {
+            var _learnq = _learnq || [];
+            var item = {
+                Name: {{ product.title | json }},
+                ProductID: {{ product.id | json }},            
+                Categories: {{ product.collections | map: 'title' | json }},
+                ImageURL: "https:{{ product.featured_image.src | img_url: 'grande' }}",
+                URL: "{{ shop.secure_url }}{{ product.url }}",
+                Brand: {{ product.vendor | json }},
+                Price: {{ product.price | money | json }},
+                CompareAtPrice: {{ product.compare_at_price_max | money | json }}
+            };
+            _learnq.push(['track', 'Viewed Product', item]);
+            _learnq.push(['trackViewedItem', {
+                Title: item.Name,
+                ItemId: item.ProductID,
+                Categories: item.Categories,
+                ImageUrl: item.ImageURL,
+                Url: item.URL,
+                Metadata: {
+                    Brand: item.Brand,
+                    Price: item.Price,
+                    CompareAtPrice: item.CompareAtPrice
+                }
+            }]);
+        }
+    </script>
+{% endif %}
+<script type="lazyJs">
+    window.klaviyoReviewsProductDesignMode = false
+</script>
+<!-- END app block -->
+<!-- BEGIN app block: shopify://apps/uppromote-affiliate/blocks/customer-referral/64c32457-930d-4cb9-9641-e24c0d9cf1f4 -->
+<script src="https://cdn.shopify.com/extensions/246bfcc5-cdb1-4de1-ad43-9c095974b919/uppromote-affiliate-51/assets/customer-referral.js" type="lazyJs"></script>
+<link data-href="https://cdn.shopify.com/extensions/246bfcc5-cdb1-4de1-ad43-9c095974b919/uppromote-affiliate-51/assets/customer-referral.min.css" rel="stylesheet" type="text/css" media="all">
+<!-- END app block -->
+<!-- BEGIN app block: shopify://apps/tolstoy-shoppable-video-ugc/blocks/widget-block/06fa8282-42ff-403e-b67c-1936776aed11 -->
+<script type="lazyExJs" data-w3-type="module" src="https://widget.gotolstoy.com/we/widget.js" data-shop="hoolest-inc.myshopify.com" data-app-key="f46c18bd-a974-4369-9834-f41d8076e62f" data-should-use-cache="true" data-cache-version="194998ac457" data-product-id="{{ product.id }}"></script>
+<script type="lazyExJs" nomodule src="https://widget.gotolstoy.com/widget/widget.js" data-shop="hoolest-inc.myshopify.com" data-app-key="f46c18bd-a974-4369-9834-f41d8076e62f" data-should-use-cache="true" data-cache-version="194998ac457" data-product-id="{{ product.id }}"></script>
+<script type="lazyExJs" data-w3-type="module" src="https://play.gotolstoy.com/widget-v2/widget.js" id="tolstoy-widget-script" data-shop="hoolest-inc.myshopify.com" data-app-key="f46c18bd-a974-4369-9834-f41d8076e62f" data-should-use-cache="true" data-cache-version="194998ac457" data-product-id="{{ product.id }}"></script>
+<script type="lazyExJs">
+    window.tolstoyCurrencySymbol = '₹';
+    window.tolstoyMoneyFormat = 'Rs. {{amount}}';
+</script>
+<!-- END app block -->
+<!-- BEGIN app block: shopify://apps/aimerce-first-party-pixel/blocks/c-track-embed/51cbda5a-dbfc-4e7b-8d12-c9e90363dcd7 -->
+<script src="https://cdn.shopify.com/extensions/09d22250-3380-4374-b8e9-9cdf2caed186/aimerce-first-party-pixel-41/assets/embed.js" type="lazyJs"></script>
+<!-- END app block -->

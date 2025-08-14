@@ -1,0 +1,1 @@
+{"sections":{"banner":{"type":"main-collection-banner","disabled":true,"settings":{"center_title":true,"show_collection_image":true,"collection_image_height":"4:1"}},"product-grid":{"type":"main-collection-product-grid","disabled":true,"settings":{"grid":2,"grid_mobile":"2","rows":2,"sort_enable":false,"show_sidebar":false}}},"order":["banner","product-grid"]}

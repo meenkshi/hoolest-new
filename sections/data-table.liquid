@@ -1,0 +1,147 @@
+<div class="main_hoolest_table_mbl">
+   {% for block in section.blocks %}
+     {% unless block.settings.table_head == blank %}
+     <div style=" ">
+        <p class="table_row_head">{{ block.settings.table_head }}</p>
+          {% unless block.settings.image == blank %}
+              <img style="display:block;margin: 0 auto;" src="{{ block.settings.image | img_url: '110x' }}" />
+          {% endunless %}
+         <p style="margin:20px;">
+           {{ block.settings.table_mobile_row }}
+         </p>
+       <p class="tbl_mobile_price">{{ block.settings.table_mobile_row_price }}</p>
+        {% if block.settings.btn_text != blank and block.settings.button_link != blank %}
+              <div>
+                <a href="{{ block.settings.button_link }}" class="{% if block.settings.use_transparent_bg == true %} table_button_style_1 {% else %} table_button_style_2{% endif %}">
+                   {{ block.settings.btn_text }}
+                </a>
+              </div>
+         {% endif %}
+     </div>
+       {% endunless %}
+     {% endfor %}
+</div>
+<div class="main_hoolest_table">
+  {% assign tabheader = 0 %}
+  {% for block in section.blocks %}
+    <div>
+      <div style="display:grid;grid-template-columns:1fr;grid-gap:0px;position:relative;">
+        <div style="min-height:180px;max-height:180px;text-align:center;border: #fff 2px solid;background: rgb(240 240 240);{% unless tabheader == 0 %}position: sticky;top: 121px;{% endunless %}">
+          <p class="table_row_head">{{ block.settings.table_head }}</p>
+          {% unless block.settings.image == blank %}
+              <img style="display:block;margin: 0 auto;" src="{{ block.settings.image | img_url: '110x' }}" />
+          {% endunless %}
+        </div>
+        {% assign data_rows_in_column = block.settings.table_data_row | split: "*" %}
+        {% if forloop.index == 1 %} {% assign column_rows_class = "data_row_class1" %} {% else %} {% assign column_rows_class = "data_row_class2" %} {% endif %}
+          {% for rowstext in data_rows_in_column %}
+            
+            <div class="{{ column_rows_class }}" style="background: rgba(61,65,68,.08);{% if forloop.last == true %} font-size:18px;{% endif %}">
+              {{ rowstext }}
+            </div>
+          {% endfor %}
+         {% if block.settings.btn_text != blank and block.settings.button_link != blank %}
+              <div style="position: absolute;bottom: -72px;background: #fff;width: 100%;margin-top: 222px;">
+                <a href="{{ block.settings.button_link }}" class="{% if block.settings.use_transparent_bg == true %} table_button_style_1 {% else %} table_button_style_2{% endif %}">
+                   {{ block.settings.btn_text }}
+                </a>
+              </div>
+        <div style="position:relative;height:43px;display:block;"></div>
+         {% endif %}
+      </div>
+    </div>
+   {% assign tabheader = tabheader | plus: 1 %}
+  {% endfor %}
+</div>
+<style>
+  .table_button_style_1{font-weight: 400;letter-spacing: 1px;color: #1f1f1f;font-size: 16px;line-height: 17px;padding: 25px 8px;width:92%;display:block;background:transparent;text-transform:uppercase;margin:10px auto;text-align:center}
+  .table_button_style_2{font-weight: 500;letter-spacing: .8px;color: #fff;font-size: 16px;line-height: 17px;padding: 25px 8px;width:92%;display:block;background: #ffba24;text-transform:uppercase;margin:10px auto;text-align:center;border-radius:5px;}
+  .main_hoolest_table{display:grid;grid-template-columns: .7fr 1fr 1fr 1fr;grid-gap:0;width:calc(100% - 5em);margin:2em 2.5em;margin-bottom:10em}
+  .data_row_class1, .data_row_class2{border: #fff 2px solid;min-height:130px;max-height: 130px;padding:10px}
+  .data_row_class1{font-weight:bold;text-align:right;font-size: 18px;}
+  .table_row_head{font-style: italic;text-transform: none;font-weight: bold;font-size: 20px;margin-top:10px;}
+  .main_hoolest_table_mbl{display:none;}
+  @media only screen and (max-width: 690px){
+    .main_hoolest_table{display:none;}
+    .main_hoolest_table_mbl{display:grid;grid-gap:15px;grid-template-columns: 1fr;width:95%;margin:20px auto;}
+    .main_hoolest_table_mbl >div {border:1px #ddd solid;background:#fff;border-radius:5px;}
+     .main_hoolest_table_mbl >div p{font-size:18px;text-align:center; } .table_row_head{font-size:25px !important;text-align:center;}
+    .tbl_mobile_price{font-size:22px !important;padding:18px 20px;background:#eee;text-align:center;font-weight:bold;    margin-bottom: 0;}
+    .table_button_style_2{width:100%;    border-radius: 0 0 5px 5px;margin-top:0;    margin-bottom: 0;}
+  }
+</style>
+{% schema %}
+  {
+    "name": "Table",
+    "settings": [
+
+        ],
+    	"max_blocks": 4,
+          "blocks": [
+             {
+               "name": "Table column data",
+               "type": "table",
+               "settings": [
+                 {
+                   "type" : "text",
+                   "id" : "table_head",
+                   "label": "Table Header Title"
+                 },
+                 {
+                   "type": "image_picker",
+                   "id": "image",
+                   "label": "Image"
+                 },
+                 {
+                    "type": "textarea",
+                    "id": "table_data_row",
+                    "label": "Table row data",
+                    "default": "Table data 1 *Table data 2* Table data 3"
+                  },
+                 {
+                    "type": "textarea",
+                    "id": "table_mobile_row",
+                    "label": "Table row data on mobile",
+                    "default": "Text goes here..."
+                  },
+                  {
+                    "type": "textarea",
+                    "id": "table_mobile_row_price",
+                    "label": "Table data price",
+                    "default": "$000"
+                  },
+                 {
+                   "type" : "text",
+                   "id" : "btn_text",
+                   "label": "Button Text"
+                 },
+                  {
+                    "type": "url",
+                    "id": "button_link",
+                    "label": "Button link"
+                  },
+                 {
+                    "type": "checkbox",
+                    "id": "use_transparent_bg",
+                    "label": "Transparent Background",
+                    "default": true
+                  }
+
+
+
+               ]
+             }
+          ],
+    	"presets": [
+          {
+            "name": "Table"
+          }
+        ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
